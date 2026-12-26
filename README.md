@@ -8,6 +8,8 @@ A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus
 
 **Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way.
 
+**Trying it on a real Wii?** It has never been tested on one. It saves to the Wii's internal memory (NAND, in `/shared2`), not to the SD card, so back up your NAND first. In Dolphin this is only a folder on your computer.
+
 This game is 100% vibecoded with Claude.
 
 Is it safe? The game is a `.dol` file. That is a Wii program that runs inside Dolphin, not a Windows program. SHA-256 of the zip:
