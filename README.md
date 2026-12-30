@@ -4,16 +4,16 @@
 
 A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus. Your hand is the sword: the blade in the game follows the remote.
 
-**[Download the game (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 21)
+**[Download the game (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 22)
 
-**Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way. The Captives mode has a tied-up prisoner you can hurt. You can leave that mode out.
+**Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way.
 
 **Trying it on a real Wii?** It has never been tested on one. Since version 21 it saves only to the SD card or USB stick, in the folder you started it from, and is built to write nothing to the Wii's internal memory (NAND). With no card in, it says so and saves nothing. This was checked in Dolphin, by making the game believe it runs on a real Wii. In Dolphin it saves in your user folder, under `Wii/shared2`.
 
 This game is 100% vibecoded with Claude.
 
 Is it safe? The game is a `.dol` file. That is a Wii program that runs inside Dolphin, not a Windows program. SHA-256 of the zip:
-`1af2e641333b3ef9209a4aa5e1559a4d8d316836bdbf2c1075958b76a827426a`
+`a6ba1d5d969bd65a427acfa672d54a5bd563b10a804d8bde09311664670fcf80`
 
 ## What you need
 
@@ -94,7 +94,7 @@ You can look these up in the game too: pause with 1, then press Minus.
 
 ## Credits
 
-Voices and many sound effects: ElevenLabs. Other sounds: recordings by many kind people, mostly public domain. All names and links are in `CREDITS.txt` in the zip. Fonts: Pirata One and Alegreya Sans SC (SIL Open Font License). Built with devkitPPC and libogc (devkitPro).
+Recorded sounds: by many kind people, mostly public domain. All names and links are in `CREDITS.txt` in the zip. Fonts: Pirata One and Alegreya Sans SC (SIL Open Font License). Built with devkitPPC and libogc (devkitPro).
 
 The part that reads the remotes is a changed copy of wiiuse from libogc. Its source and its licence are in the zip, in the folder `wiiuse-source`.
 
