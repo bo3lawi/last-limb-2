@@ -4,16 +4,16 @@
 
 A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus. Your hand is the sword: the blade in the game follows the remote.
 
-**[Download the game (zip, 31 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 18)
+**[Download the game (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 21)
 
-**Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way.
+**Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way. The Captives mode has a tied-up prisoner you can hurt. You can leave that mode out.
 
-**Trying it on a real Wii?** It has never been tested on one. It saves to the Wii's internal memory (NAND, in `/shared2`), not to the SD card, so back up your NAND first. In Dolphin this is only a folder on your computer.
+**Trying it on a real Wii?** It has never been tested on one. Since version 21 it saves only to the SD card or USB stick, in the folder you started it from, and is built to write nothing to the Wii's internal memory (NAND). With no card in, it says so and saves nothing. This was checked in Dolphin, by making the game believe it runs on a real Wii. In Dolphin it saves in your user folder, under `Wii/shared2`.
 
 This game is 100% vibecoded with Claude.
 
 Is it safe? The game is a `.dol` file. That is a Wii program that runs inside Dolphin, not a Windows program. SHA-256 of the zip:
-`301ead81d4648129f889c83f01c04176823e015301bfb44c0dbae2791b17815c`
+`1af2e641333b3ef9209a4aa5e1559a4d8d316836bdbf2c1075958b76a827426a`
 
 ## What you need
 
@@ -65,6 +65,7 @@ Put the wrist strap on and make some room. You will swing for real.
 | Z | Left hand: shield bash, second blade, knives |
 | B | Pick up what lies at your feet |
 | Hold B and swing | Throw your weapon |
+| Hold B and press Z | Throw your shield. B picks it up again |
 | Stick | Walk. All the way forward: run |
 | C and stick to side/back | Quick step |
 | C alone or with forward | Kick |
