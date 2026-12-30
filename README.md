@@ -4,7 +4,7 @@
 
 A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus. Your hand is the sword: the blade in the game follows the remote.
 
-**[Download the game (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 22)
+**[Download the game (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 23)
 
 **Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way.
 
@@ -13,7 +13,7 @@ A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus
 This game is 100% vibecoded with Claude.
 
 Is it safe? The game is a `.dol` file. That is a Wii program that runs inside Dolphin, not a Windows program. SHA-256 of the zip:
-`a6ba1d5d969bd65a427acfa672d54a5bd563b10a804d8bde09311664670fcf80`
+`bc05e48bf2729f7a21140c366f7e4e5808eade6057cb172824f28e99b85b80af`
 
 ## What you need
 
