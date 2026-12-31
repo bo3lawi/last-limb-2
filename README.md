@@ -6,6 +6,10 @@ A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus
 
 **[Download the game (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 24)
 
+[![The trailer, silent, 36 seconds](trailer.webp)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2-trailer.mp4)
+
+The trailer runs without sound here. **[Download it with sound (mp4, 34 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2-trailer.mp4)**
+
 **Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way.
 
 **Trying it on a real Wii?** It has never been tested on one. Since version 21 it saves only to the SD card or USB stick, in the folder you started it from, and is built to write nothing to the Wii's internal memory (NAND). With no card in, it says so and saves nothing. This was checked in Dolphin, by making the game believe it runs on a real Wii. In Dolphin it saves in your user folder, under `Wii/shared2`.
