@@ -1,0 +1,14 @@
+/* The table of the challenges: everything about them that is not a rule. */
+#include "trials.h"
+#define G(n) n::begin, n::step
+const Trial trials[CHALLENGES] = {
+	{"Melon Slicer", "Cut all that flies. Never the bombs.", {"Cut the fruit in the air", "Several in one swing score more", "Never touch a bomb"}, "sword_broken", "right", "yard", W_SWORD, 2, false, true, true, 60, {400, 900, 1500, 2200}, "points", G(melon), NULL, melon::solid, NULL, NULL},
+	{"The Line", "Cut exactly along the glowing line.", {"Cut along the glowing line", "Angle and place both count", "No hurry, but do not sleep"}, "target", "down", "yard", W_SWORD, 2, false, true, true, 0, {300, 450, 600, 700}, "of 800", G(cutline), cutline::draw, cutline::solid, cutline::shine, NULL},
+	{"Arrow Wall", "Strike the arrows away. Clean swings send them back.", {"The ring closes: swing", "One clean swing sends it back", "Fire arrows are worth more"}, "arrows", "right", "bridge", W_SWORD, 2, false, true, true, 60, {700, 1500, 2600, 3700}, "points", G(arrows), NULL, arrows::solid, arrows::shine, NULL},
+	{"Headsman", "Only heads count. Leave the arms alone.", {"Straw men come up in rows", "One swing for several heads", "Then real people come running"}, "axe", "right", "pit", W_GREAT, 2, false, true, true, 60, {500, 1100, 1500, 2000}, "points", G(heads), heads::draw, heads::solid, NULL, NULL},
+	{"Knife Thrower", "Point at it, then flick the knife.", {"Point the remote at the mark", "A quick flick forward throws", "On the wheel: apples, not him"}, "dagger", "stab", "forest", W_DAGGER, 2, false, true, true, 60, {400, 1000, 1800, 2800}, "points", G(knives), knives::draw, knives::solid, knives::shine, NULL},
+	{"Iron Hands", "Parry blow after blow. He gets faster.", {"He strikes to the drum", "Knock his sword away in time", "Holding still is only a block"}, "fist", "left", "forge", W_SWORD, 2, false, false, true, 60, {60, 300, 700, 1200}, "points", G(iron), iron::draw, NULL, NULL, iron::end},
+	{"Last Stand", "One heart. One scratch and it is over.", {"One scratch ends it", "Every kill counts, and every second", "Step aside, parry, keep moving"}, "heart", "right", "colosseum", W_SWORD, 0, true, false, false, 0, {100, 220, 400, 700}, "points", G(laststand), laststand::draw, NULL, NULL, NULL},
+	{"Bowling", "An iron ball and ten skeletons.", {"Point where it shall roll", "Swing from below, up and forward", "Turn the wrist to bend it"}, "bone", "up", "crypt", W_FIST, 1, false, true, true, 0, {300, 480, 620, 760}, "points", G(bowling), bowling::draw, bowling::solid, bowling::shine, NULL},
+	{"Knighthood", "Make them knights. Gently, for once.", {"Lay the blade on both shoulders", "Slowly: a swing takes the arm", "Not everybody came for a title"}, "crown", "down", "throne", W_SWORD, 2, false, true, true, 60, {300, 800, 1500, 2300}, "points", G(knighting), knighting::draw, NULL, knighting::shine, NULL},
+};

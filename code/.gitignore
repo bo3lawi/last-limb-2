@@ -1,0 +1,5 @@
+build/
+*.dol
+__pycache__/
+data/assets.pak
+data/sounds.pak

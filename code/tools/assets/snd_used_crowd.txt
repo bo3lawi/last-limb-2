@@ -1,0 +1,10 @@
+cro_goal_1
+cro_goal_3
+cro_ooh_1
+cro_roar_1
+cro_roar_2
+cro_roar_3
+cro_roar_4
+hal_gasp-2
+hal_gasp-3
+hal_maniacal-laugh

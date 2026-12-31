@@ -1,0 +1,60 @@
+# written by tools/assets/arena_forge.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Foundry
+mesh arena/forge
+mesh arena/forge_floor
+lightmap arena/forge_light
+sky sky/forge
+sun 0.416 0.872 -0.258 0.147 0.421 0.619
+above 0.578 0.340 0.408
+below 0.400 0.208 0.199
+hazard fire -5.45 -5.46 0.90 4.68 0
+hazard fire -5.45 2.69 0.90 8.13 0
+hazard fire 5.45 -5.46 0.90 4.68 0
+hazard fire 5.45 2.69 0.90 8.13 0
+hazard fire 0 6.30 10.00 0.90 0
+torch 0.90 1.30 7.95 0.90
+torch -0.90 1.30 7.95 0.90
+torch -7.80 1.10 3.20 .9
+torch -7.80 1.10 -3.90 .9
+torch -1.90 1.85 -7.56 0.80
+torch 1.90 1.85 -7.56 0.80
+prop prop/portcullis 0.00 0.00 -8.15 0 1.00 solid
+gate 0 0 -9 0
+gate -6.7 0 9.9 180
+gate 6.7 0 9.9 180
+prop prop/anvil -6.95 0.42 1.60 100 1.05 solid
+prop prop/weaponrack_full 7.90 0.00 0.90 270 1.00 solid
+prop prop/barrel 7.70 0.00 -5.60 0 1.00 break
+prop prop/barrel_boom -7.70 0.00 5.90 0 1.00 break
+prop prop/crate 7.75 0.00 4.40 10 1.10 break
+prop prop/crate -7.80 0.00 -6.60 25 1.10 break
+wall -8.6 -7.8 8.6 -7.8 7
+wall -8.6 9.2 8.6 9.2 7
+wall -8.6 -7.8 -8.6 9.2 7
+wall 8.6 -7.8 8.6 9.2 7
+fog 9 60 .10 .13 .27
+grade hot .4
+air embers .7
+light 0 1.2 7.4 1 .45 .14 8
+light -5.45 .4 -5.00 1 .40 .12 4
+light -5.45 .4 0.00 1 .40 .12 4
+light -5.45 .4 4.50 1 .40 .12 4
+light 5.45 .4 -5.00 1 .40 .12 4
+light 5.45 .4 0.00 1 .40 .12 4
+light 5.45 .4 4.50 1 .40 .12 4
+bound box -7.7 -7.2 7.7 5.8
+block -6.95 1.6 .42 1
+block -7.9 -3.9 1.35 3
+block -7.9 3.2 1.35 3
+block 7.7 -4.1 .8 .5
+spawn player 0 -4.6 0
+spawn player -1.6 -5.0 0
+spawn enemy 0 3.2 180
+spawn enemy 2.6 3.4 200
+spawn enemy -2.6 3.4 160
+spawn enemy 4.0 -.4 260
+spawn enemy -4.0 -.4 100
+view menu -3.6 1.5 -5.6 1.5 2.4 5.5 54
+view beast 2.4 1.2 1.6 -.3 2.6 8.4 56
+view hearth 3.2 1.9 -3.4 -6.0 1.7 2.4 52
+sound forge

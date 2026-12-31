@@ -1,0 +1,79 @@
+# written by tools/assets/arena_w6.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title Crownsgate
+mesh arena/w6
+mesh arena/w6_1
+mesh arena/w6_2
+mesh arena/w6_3
+mesh arena/w6_floor
+lightmap arena/w6_light
+sky sky/w6
+sun -0.425 0.810 0.405 0.740 0.580 0.520
+above 0.244 0.228 0.414
+below 0.082 0.055 0.129
+room -3.20 -22.00 3.20 -8.00
+room -7.00 -4.50 6.00 8.00
+room -6.00 12.00 6.00 24.00
+room 10.00 11.00 23.00 25.00
+bound box -3.20 -22.00 3.20 -8.00
+bound box -7.00 -4.50 6.00 8.00
+bound box -6.00 12.00 6.00 24.00
+bound box 10.00 11.00 23.00 25.00
+bound box -1.60 -9.00 1.60 -3.50
+bound box -3.00 7.00 0.20 13.00
+bound box 5.00 16.40 11.00 19.60
+bound box 2.70 -13.00 5.60 -10.80
+bound box -5.60 -18.00 -2.70 -15.80
+bound box -9.40 2.40 -6.50 4.60
+bound box 5.50 -2.40 8.40 -0.20
+bound box -8.40 19.00 -5.50 21.20
+bound box 1.60 23.50 3.80 26.40
+bound box 15.40 24.50 17.60 27.40
+bound box 22.50 14.00 25.40 16.20
+door 0.00 -6.25 0 3.20
+door -1.40 10.00 0 3.20
+door 8.00 18.00 90 3.20
+gate 4.45 0 -11.90 270
+gate -4.45 0 -16.90 90
+gate -8.25 0 3.50 90
+gate 7.25 0 -1.30 270
+gate -7.25 0 20.10 90
+gate 2.70 0 25.25 180
+gate 16.50 0 26.25 180
+gate 24.25 0 15.10 270
+torch -2.80 2.60 -19.00 0.80
+torch 2.80 2.60 -14.60 0.80
+torch -2.80 2.60 -10.00 0.80
+torch -6.50 2.60 -3.00 0.80
+torch 5.50 2.60 4.20 0.80
+torch -5.40 2.60 7.30 0.80
+torch 5.40 2.60 13.00 0.80
+torch -5.40 2.60 16.60 0.80
+torch 5.40 2.60 22.60 0.80
+torch 10.60 2.60 14.20 0.80
+torch 22.30 2.60 19.40 0.80
+torch 12.20 2.60 24.40 0.80
+block 3.6 5.6 1.5 .9
+prop prop/cart -5.40 0.00 -2.40 40 1.05 solid
+prop prop/table -3.60 0.00 21.40 20 1.10 solid
+prop prop/bench -3.40 0.00 22.50 20 1.00 solid
+prop prop/stool -2.20 0.00 20.40 0 1.00 loose
+prop prop/stool -4.90 0.00 20.00 30 1.00 loose
+block 12.00 12.60 .7 2.4
+block 21.20 12.60 .7 2.4
+prop prop/barrel 2.60 0.00 -20.60 0 1.00 break
+prop prop/crate -2.60 0.00 -12.80 20 1.00 break
+prop prop/barrel_boom 5.20 0.00 1.60 0 1.00 break
+prop prop/crate -6.20 0.00 6.60 0 1.00 break
+prop prop/barrel -6.20 0.00 5.90 0 1.00 break
+prop prop/barrel 5.30 0.00 15.20 0 1.00 break
+prop prop/barrel_boom -5.20 0.00 13.00 0 1.00 break
+prop prop/crate 11.00 0.00 21.00 10 1.00 break
+prop prop/barrel 22.20 0.00 24.20 0 1.00 break
+prop prop/barrel 11.00 0.00 23.00 0 1.00 break
+fog 12 70 .17 .15 .30
+grade night .3
+air dust .3
+sound hall
+spawn player 0 -20.6 0
+spawn player -1.5 -21 0
+view menu 2.4 1.6 -20.5 -.8 1.7 -10 54

@@ -1,0 +1,9 @@
+# ui/motions.tex: name x y w h in dots
+left 0 0 128 128
+right 128 0 128 128
+up 256 0 128 128
+down 384 0 128 128
+stab 0 128 128 128
+raise 128 128 128 128
+tilt 256 128 128 128
+nunchuk 384 128 128 128

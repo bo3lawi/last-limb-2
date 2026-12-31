@@ -1,0 +1,52 @@
+# written by tools/assets/arena_bridge.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Long Bridge
+mesh arena/bridge
+mesh arena/bridge_floor
+lightmap arena/bridge_light
+sky sky/bridge
+sun 0.888 0.341 0.310 1.103 0.758 0.336
+above 0.289 0.316 0.611
+below 0.153 0.166 0.322
+hazard pit 6.25 0.00 1.30 3.80 0
+bound box 5.30 -1.75 7.00 1.75
+hazard pit -6.25 -4.70 1.30 3.00 0
+bound box -7.00 -6.05 -5.30 -3.35
+hazard pit -6.25 4.50 1.30 3.00 0
+bound box -7.00 3.15 -5.30 5.85
+torch 6.16 2.24 -7.80 1.25
+torch -6.16 2.24 -7.80 1.25
+torch 6.16 2.24 7.60 1.25
+torch -6.16 2.24 7.60 1.25
+torch -2.90 2.50 -12.88 1.00
+torch 2.90 2.50 -12.88 1.00
+gate 0 0 -14.4 0
+gate 0 0 12.5 180
+prop prop/cart 4.30 0.00 7.40 205 1.05 solid
+prop prop/barrel 4.90 0.00 -8.20 0 1.00 break
+prop prop/barrel 4.20 0.00 -8.50 60 1.00 break
+prop prop/crate -4.90 0.00 -8.30 14 1.00 break
+prop prop/crate -4.60 0.00 7.90 40 1.10 break
+prop prop/barrel_boom -5.10 0.00 1.20 0 1.00 break
+prop prop/spikes -1.90 0.00 9.30 180 1.10 solid
+prop prop/spikes 1.00 0.00 9.50 174 1.10 solid
+block 4.3 7.4 1.0 1
+wall 6.00 -9.40 6.00 -1.90 1.1
+wall 6.00 1.90 6.00 9.40 1.1
+wall -6.00 -9.40 -6.00 -6.20 1.1
+wall -6.00 -3.20 -6.00 3.00 1.1
+wall -6.00 6.00 -6.00 9.40 1.1
+bound box -5.4 -8.9 5.4 8.5
+fog 22 150 .74 .50 .52
+grade evening .4
+air mist .4
+spawn player 0 -5.0 0
+spawn player -1.6 -5.4 0
+spawn enemy 0 2.8 180
+spawn enemy 2.5 3.4 200
+spawn enemy -2.5 3.4 160
+spawn enemy 3.6 -.4 260
+spawn enemy -3.6 -.4 100
+view menu 3.4 1.6 -7.4 -1.6 3.4 6.0 56
+view fall 4.8 2.2 -4.0 -9 1.2 14 56
+view sun -4.6 1.7 -4.6 6.6 1.9 3.0 56
+sound gorge

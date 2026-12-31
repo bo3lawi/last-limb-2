@@ -1,0 +1,6 @@
+#!/bin/bash
+# eyes.sh [views] [frames] [more switches]: the whole game on the PC through all arenas (source/tour.cpp), and what the cameras saw wrong, in percent of the pictures.
+# views: 1 over the shoulder, 2 own eyes, 4 two halves, 16 a duel; 7 the first three. Lines "LL look": where it happened. SEED=n. TEXT=30: writing that lay on other writing or outside of the picture (-DLL_43: the old shape)
+cd $(dirname $0)/../..; export ID=eyes$ID; O=/tmp/llhost$ID; W="${1:-7} $3"; mkdir -p $O; [ "$(cat $O/flags 2>/dev/null)" = "$W" ] || rm -f $O/{tour,main,world,gfx}.*.o; echo "$W" > $O/flags
+ONLY=1 FAST=1 MODES=0 XTRA="-DLL_TOUR=${1:-7} $3" tools/host/run.sh | grep "error" && exit 1; timeout ${LIMIT:-55} $O/soak0 ${SEED:-1} ${2:-60000} calm talk > $O/log 2>&1; grep -a "LL eyes" $O/log | sed 's/^[0-9]*: LL eyes //' | awk -F'|' '{split($1,h," "); k=sprintf("%-9s %-6s",h[1],h[2]); if(!(k in n)) o[++m]=k; n[k]+=h[3]; for(i=2;i<=NF;i++){v=$i; sub(/ *[-0-9.]+ *$/,"",v); l[i]=v; c=split($i,q," "); s[k,i]+=q[c]*h[3]}; f=NF} END{for(j=1;j<=m;j++){k=o[j]; r=k sprintf(" %6d",n[k]); for(i=2;i<=f;i++) r=r sprintf(" |%s %.1f",l[i],s[k,i]/n[k]); print r}}' | sort
+[ -n "$TEXT" ] && grep -a "LL text" $O/log | cut -d: -f2- | sed 's/^ LL text //' | sort -k3 -n -r | head -$TEXT

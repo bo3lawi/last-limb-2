@@ -1,0 +1,9 @@
+# ui/signs.tex: name x y w h in dots
+lion 0 0 128 128
+eagle 128 0 128 128
+stag 256 0 128 128
+dragon 384 0 128 128
+tower 0 128 128 128
+lily 128 128 128 128
+boar 256 128 128 128
+armsword 384 128 128 128

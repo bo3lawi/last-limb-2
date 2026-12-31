@@ -1,0 +1,60 @@
+# written by tools/assets/arena_forest.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Bandit Camp
+mesh arena/forest
+mesh arena/forest_floor
+lightmap arena/forest_light
+sky sky/forest
+sun 0.476 0.434 0.765 0.920 0.600 0.360
+above 0.879 0.673 0.892
+below 0.473 0.289 0.248
+torch 2.30 0.30 3.50 2.60
+hazard fire 2.30 3.50 1.10 1.10 0
+light 2.30 1.0 3.50 1.0 .50 .18 7
+block -4.55 1.50 0.51 5
+block 4.90 -2.40 0.46 5
+block 8.10 1.60 0.74 5
+block 7.40 -4.40 0.66 5
+block 4.40 -8.00 0.72 5
+block -1.90 -8.90 0.66 5
+block -6.20 -6.60 0.79 5
+block -8.60 -1.60 0.72 5
+block -8.20 3.40 0.62 5
+block -5.00 7.60 0.84 5
+block -1.20 9.40 0.67 5
+block 3.40 9.00 0.74 5
+block 7.40 6.60 0.67 5
+crowd -3.97 3.70 7.67 -5.48 3.70 6.69 2 0.33 1
+prop prop/barrel 5.60 0.00 5.20 0 1.00 break
+prop prop/barrel 6.20 0.00 4.70 50 1.00 break
+prop prop/barrel_boom -5.80 0.00 3.40 0 1.00 break
+prop prop/crate -6.00 0.00 -2.30 20 1.00 break
+prop prop/crate -6.35 0.00 -1.60 50 1.00 break
+prop prop/weaponrack_full -3.00 0.00 6.30 160 1.00 solid
+prop prop/stool 0.70 0.00 4.40 0 1.00 loose
+prop prop/target 3.60 0.00 -7.00 330 1.00 solid
+gate 0 0 -9.6 0
+gate -2.6 0 10.2 170
+gate 9.8 0 3.9 250
+gate -9.6 0 .9 95
+block 4.30 3.90 .50 .5
+block 1.40 5.50 .40 .5
+block 2.10 5.50 .40 .5
+block 2.80 5.50 .40 .5
+block 7.70 -1.40 1.30 1.8
+block -6.70 5.60 1.30 1.8
+block -7.40 -4.30 1.20 1.8
+bound circle 0 0 6.7
+fog 9 40 .08 .14 .30
+grade night .4
+air fireflies .5
+spawn player 0 -4.4 0
+spawn player -1.6 -4.8 0
+spawn enemy 0 2.2 180
+spawn enemy 3.4 .6 210
+spawn enemy -2.6 3.4 160
+spawn enemy .2 5.4 180
+spawn enemy -5.6 -.6 100
+view menu -3.6 1.4 -4.6 1.4 1.9 4.2 56
+view fire -1.4 1.2 .6 3.4 1.5 5.6 54
+view tree 3.8 1.8 -3.8 -4.2 2.8 6.0 54
+sound forest

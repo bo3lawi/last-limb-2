@@ -1,0 +1,49 @@
+# ui/icons.tex: name x y w h in dots, then what it may stand for
+flame 0 0 64 64 fire damage, burning blade
+frost 64 0 64 64 cold, slows enemies
+drop 128 0 64 64 bleeding
+skull 192 0 64 64 death, executions
+heart 256 0 64 64 more health
+boot 320 0 64 64 kick, faster feet
+shield 384 0 64 64 better guard
+swords 448 0 64 64 more damage, duels
+axe 0 64 64 64 heavy blows, limbs come off easier
+wind 64 64 64 64 dash, speed
+eye 128 64 64 64 longer time to parry, see attacks
+coin 192 64 64 64 more gold
+crown 256 64 64 64 boss, champion
+thorn 320 64 64 64 who hits you is hurt
+fist 384 64 64 64 fists, knock down
+chain 448 64 64 64 enemies hang together, pull
+bone 0 128 64 64 severed limbs as weapons
+moon 64 128 64 64 night, stealth, calm
+sun 128 128 64 64 holy light
+lightning 192 128 64 64 thunder jumps on
+poison 256 128 64 64 poison
+hourglass 320 128 64 64 slow time
+anvil 384 128 64 64 armour, repair
+wolf 448 128 64 64 fury, hunting alone
+raven 0 192 64 64 gifts of the dead, revive
+bomb 64 192 64 64 explosions
+potion 128 192 64 64 healing
+helmet 192 192 64 64 helmet, head protected
+cuirass 256 192 64 64 body armour
+dagger 320 192 64 64 stabs, critical hits
+hammer 384 192 64 64 stun, armour breaking
+spear 448 192 64 64 longer reach
+snake 0 256 64 64 steal life by poison, slyness
+bull 64 256 64 64 charge, cannot be pushed
+star 128 256 64 64 more points and style
+feather 192 256 64 64 light, less breath used
+shield_broken 256 256 64 64 guard breaking
+sword_broken 320 256 64 64 disarm, last stand
+fangs 384 256 64 64 life for blood
+arm 448 256 64 64 limbs, brutality
+clover 0 320 64 64 luck, better choices
+target 64 320 64 64 throwing, precision
+scroll 128 320 64 64 wisdom, choose again
+key 192 320 64 64 chests, secrets
+lungs 256 320 64 64 more breath
+paw 320 320 64 64 wild strength
+grave 384 320 64 64 second life
+arrows 448 320 64 64 arrows, struck back

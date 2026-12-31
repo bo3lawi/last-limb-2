@@ -1,0 +1,102 @@
+# written by tools/assets/arena_w5.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Long Bridge
+mesh arena/w5
+mesh arena/w5_1
+mesh arena/w5_2
+mesh arena/w5_3
+mesh arena/w5_floor
+lightmap arena/w5_light
+sky sky/w5
+sun 0.888 0.341 0.310 1.080 0.770 0.387
+above 0.351 0.347 0.642
+below 0.163 0.129 0.271
+room -4.70 -30.00 4.70 -17.00
+room -4.70 -12.50 4.70 0.50
+room -4.70 5.00 4.70 17.50
+room -4.70 22.00 4.70 33.00
+bound box -4.70 -30.00 4.70 -17.00
+bound box -4.70 -12.50 4.70 0.50
+bound box -4.70 5.00 4.70 17.50
+bound box -4.70 22.00 4.70 33.00
+bound box -1.70 -18.00 1.70 -11.50
+bound box -1.70 -0.50 1.70 6.00
+bound box -1.70 16.50 1.70 23.00
+bound box 2.40 -14.60 4.40 -11.50
+bound box -4.40 -14.60 -2.40 -11.50
+bound box 2.40 2.20 4.40 6.00
+bound box -4.40 2.20 -2.40 6.00
+bound box 2.40 19.20 4.40 23.00
+bound box -4.40 19.20 -2.40 23.00
+door 0.00 -14.75 0 3.40
+door 0.00 2.75 0 3.40
+door 0.00 19.75 0 3.40
+gate 3.40 0 -13.35 0
+gate -3.40 0 -13.35 0
+gate 3.40 0 3.80 0
+gate -3.40 0 3.80 0
+gate 3.40 0 20.80 0
+gate -3.40 0 20.80 0
+hazard pit 5.12 -25.50 1.3 2.40 0
+bound box 4.30 -26.55 6.20 -24.45
+hazard pit -5.12 -20.60 1.3 2.20 0
+bound box -6.20 -21.55 -4.30 -19.65
+hazard pit 5.12 -4.00 1.3 2.60 0
+bound box 4.30 -5.15 6.20 -2.85
+hazard pit -5.12 -8.60 1.3 2.40 0
+bound box -6.20 -9.65 -4.30 -7.55
+hazard pit -5.12 -2.00 1.3 2.00 0
+bound box -6.20 -2.85 -4.30 -1.15
+hazard pit 5.12 9.00 1.3 2.40 0
+bound box 4.30 7.95 6.20 10.05
+hazard pit -5.12 13.20 1.3 2.80 0
+bound box -6.20 11.95 -4.30 14.45
+hazard pit 5.12 14.80 1.3 2.00 0
+bound box 4.30 13.95 6.20 15.65
+hazard pit -5.12 26.60 1.3 2.60 0
+bound box -6.20 25.45 -4.30 27.75
+hazard pit 5.12 29.00 1.3 2.40 0
+bound box 4.30 27.95 6.20 30.05
+torch 4.90 2.24 -28.60 1.20
+torch -4.90 2.24 -28.60 1.20
+torch 4.90 2.24 -6.40 1.20
+torch -4.90 2.24 -6.40 1.20
+torch 4.90 2.24 11.40 1.20
+torch 4.90 2.24 31.40 1.20
+torch -4.90 2.24 31.40 1.20
+torch 2.20 2.70 -17.22 0.90
+torch -2.20 2.70 -17.22 0.90
+torch -2.20 2.70 -12.28 0.90
+torch 2.20 2.70 -12.28 0.90
+torch 2.20 2.70 0.28 0.90
+torch -2.20 2.70 0.28 0.90
+torch -2.20 2.70 5.22 0.90
+torch 2.20 2.70 5.22 0.90
+torch 2.20 2.70 17.28 0.90
+torch -2.20 2.70 17.28 0.90
+torch -2.20 2.70 22.22 0.90
+torch 2.20 2.70 22.22 0.90
+block -3.2 -19.4 .8 1
+block 3.60 10.80 .75 1.0
+block -3.70 9.40 .75 1.0
+prop prop/barrel 3.90 0.00 -29.00 0 1.00 break
+prop prop/crate 3.70 0.00 -18.00 20 1.00 break
+prop prop/barrel -3.80 0.00 -10.40 0 1.00 break
+prop prop/barrel_boom 3.80 0.00 -7.40 0 1.00 break
+prop prop/crate 3.90 0.00 -0.20 0 1.00 break
+prop prop/barrel_boom -3.80 0.00 16.20 0 1.00 break
+prop prop/barrel 3.80 0.00 16.80 0 1.00 break
+prop prop/crate -3.90 0.00 23.40 0 1.00 break
+prop prop/barrel 3.90 0.00 23.60 0 1.00 break
+prop prop/crate -3.80 0.00 6.60 30 1.00 break
+prop prop/cart -3.00 0.00 30.60 20 1.05 solid
+fog 22 150 .74 .50 .52
+grade evening .4
+air mist .4
+sound gorge
+spawn player 0 -28.6 0
+spawn player -1.5 -29 0
+view menu 2.6 1.6 -28.5 -.8 1.7 -18 54
+gate 0.00 0 -16.3 180
+gate 0.00 0 1.6 180
+gate 0.00 0 18.6 180
+gate 0.00 0 32 180

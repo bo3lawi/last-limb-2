@@ -1,0 +1,32 @@
+"""Whole figures for chars_show.py: which parts and colours make which person (also a hint for the spawner of the game)."""
+def full(s): return [s]
+WHO = dict(
+    man=dict(hair='0'),
+    plate=dict(armor=['plate'], helm='greathelm'),
+    plate0=dict(armor=['plate'], helm='sallet'),
+    gold0=dict(armor=['gold'], helm='laurel', hair='0', cloth='5a1f6a', trim='e0d8c8'),
+    dark=dict(armor=['dark'], helm='bascinet', metal='54545e', cloth='3a1414', trim='1c1a1e'),
+    woman=dict(body='woman', head='5', hair='2', cloth='3f6a4a', trim='4a3a2c', hairc='7a3a1c'),
+    skeleton=dict(body='skeleton', head='skull', cloth='5a2a24'),
+    brute=dict(body='brute', head='brute', helm='executioner', skin='c8906e', cloth='4a2a24', trim='4a443c', scale=1.18),
+    brute0=dict(body='brute', head='brute', skin='c8906e', cloth='4a2a24', trim='4a443c', scale=1.18),
+    leather=dict(armor=['leather'], helm='hood', cloth='4a5a34', trim='3a3430'),
+    mail=dict(armor=['mail'], helm='nasal', cloth='2f4a78', trim='3a3430'),
+    gambeson=dict(armor=['gambeson'], helm='kettle', head='2', beard='0', cloth='b8a070', trim='5a4634'),
+    rags=dict(armor=['rags'], head='4', hair='4', beard='2', cloth='8a7a5c', trim='5c4c3c'),
+    gladiator=dict(armor=['gladiator'], head='7', hair='3', cloth='8a2420', trim='6a4a34', skin='c08a62'),
+    gold=dict(armor=['gold'], helm='crown', head='0', hair='1', cloth='5a1f6a', trim='e0d8c8'),
+    quilt=dict(armor=['gambeson'], head='2', cloth='b8a070', trim='5a4634'),
+    womanplate=dict(body='woman', head='6', armor=['plate'], hair='2', hairc='7a3a1c', cloth='3f6a4a'),
+    womanleather=dict(body='woman', head='5', armor=['leather'], hair='1', hairc='c09048', cloth='3f6a4a'),
+    deadknight=dict(body='skeleton', head='skull', helm='sallet', metal='a8a098', cloth='5a2a24', armor=['plate/uarm+shin+farm']),
+    deadguard=dict(body='skeleton', head='skull', cloth='5a2a24', armor=['dark/chest+uarm']),
+    # the seven of the line-up
+    peasant=dict(head='3', hair='0', beard='0', cloth='8c7a52', trim='54483a', hairc='5a3820', skin='e0a27c', weapon='club'),
+    swordsman=dict(armor=['gambeson'], helm='kettle', head='2', beard='0', cloth='a03a2c', trim='4a4038', hairc='3a281a', weapon='longsword', shield='heater'),
+    plateknight=dict(armor=['plate'], helm='greathelm', cloth='2f4a86', trim='c8b070', weapon='greatsword'),
+    blackknight=dict(armor=['dark'], helm='bascinet', metal='4a4a54', cloth='3a1212', trim='1c1a1e', weapon='mace'),
+    butcher=dict(body='brute', head='brute', helm='executioner', skin='c8906e', cloth='4a2a24', trim='4a443c', scale=1.18, weapon='axe'),
+    bones=dict(body='skeleton', head='skull', helm='nasal', metal='c4beb4', cloth='5a2a24', weapon='falx'),
+    champion=dict(armor=['gladiator'], head='7', hair='3', cloth='8a2420', trim='6a4a34', skin='c08a62', weapon='spear', shield='round'),
+)

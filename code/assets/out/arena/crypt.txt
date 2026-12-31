@@ -1,0 +1,57 @@
+# written by tools/assets/arena_crypt.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Crypt
+mesh arena/crypt
+mesh arena/crypt_floor
+lightmap arena/crypt_light
+sky sky/crypt
+sun 0.626 0.747 0.222 0.340 0.450 0.497
+above 0.317 0.354 0.547
+below 0.249 0.208 0.313
+torch 1.70 1.00 7.15 0.42
+torch -1.70 1.00 7.15 0.42
+torch -1.85 1.75 -7.38 0.80
+torch 1.85 1.75 -7.38 0.80
+hazard pit 6.10 -0.65 1.10 2.20 0
+hazard pit -6.10 2.05 1.10 2.20 0
+hazard pit -6.15 -4.90 1.10 2.20 0
+prop prop/gravestone1 6.10 0.00 -2.15 0 1.00 solid
+prop prop/gravestone2 -6.10 0.00 0.55 0 1.00 solid
+prop prop/gravestone3 -6.15 0.00 -6.45 6 1.00 solid
+prop prop/coffin 6.35 0.00 3.70 82 1.00 solid
+prop prop/coffin -6.50 0.00 5.00 100 1.00 solid
+torch 5.30 0.27 -2.30 0.28
+torch -5.00 0.27 0.30 0.28
+fog 7 46 .13 .19 .36
+grade night .5
+air dust .5
+block 3.9 2.3 .55 .5
+block 5.0 .3 .45 .4
+block -4.95 2.6 .45 .4
+bound box -7.1 -7.1 7.1 5.7
+block -4.50 -7.60 .58 3
+block -4.50 -3.00 .58 3
+block -4.50 1.60 .58 3
+block -4.50 6.20 .58 3
+block 4.50 -7.60 .58 3
+block 4.50 -3.00 .58 3
+block 4.50 1.60 .58 3
+block 4.50 6.20 .58 3
+wall -7.7 -7.6 7.7 -7.6 4
+wall -7.7 8.4 7.7 8.4 4
+wall -7.7 -7.6 -7.7 8.4 4
+wall 7.7 -7.6 7.7 8.4 4
+gate 0 0 -9.2 0
+gate 6.1 0 9.4 180
+gate -6.1 0 9.4 180
+prop prop/portcullis 0.00 0.00 -8.05 0 1.00 solid
+spawn player 0 -4.4 0
+spawn player -1.6 -4.8 0
+spawn enemy 0 3.4 180
+spawn enemy 2.6 3.6 200
+spawn enemy -2.6 3.6 160
+spawn enemy 5.3 4.6 215
+spawn enemy -5.3 4.0 145
+view menu -2.6 1.5 -5.4 1.4 2.0 4.2 52
+view tomb 2.3 1.1 2.6 -.8 1.7 8.0 50
+view aisle -6.2 1.7 -2.2 3.6 1.7 3.4 54
+sound crypt

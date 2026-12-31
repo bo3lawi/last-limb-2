@@ -1,0 +1,57 @@
+# written by tools/assets/arena_yard.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Training Yard
+mesh arena/yard
+mesh arena/yard_floor
+lightmap arena/yard_light
+sky sky/yard
+sun 0.472 0.775 -0.421 0.888 0.755 0.540
+above 0.414 0.519 0.741
+below 0.264 0.285 0.319
+prop prop/target 4.75 0.00 8.25 180 1.00 solid
+prop prop/target 2.65 0.00 8.25 180 1.00 solid
+prop prop/target 0.55 0.00 8.25 180 1.00 solid
+prop prop/target -1.55 0.00 8.25 180 1.00 solid
+prop prop/weaponrack_full -7.98 0.10 2.70 90 1.00 solid
+prop prop/weaponrack -7.98 0.10 -2.40 90 1.00 solid
+prop prop/brazier -7.60 0.00 0.20 0 1.00 solid
+torch -7.60 1.00 0.20 0.80
+gate 10.6 0 .70 270
+gate -2.2 0 -9.6 0
+prop prop/dummy_post 5.90 0.00 5.30 215 1.00 break
+prop prop/dummy_body 5.90 0.00 5.30 215 1.00 break
+prop prop/dummy_arms 5.90 0.00 5.30 215 1.00 break
+prop prop/dummy_head 5.90 0.00 5.30 215 1.00 break
+prop prop/dummy_post 6.60 0.00 2.90 250 1.00 break
+prop prop/dummy_body 6.60 0.00 2.90 250 1.00 break
+prop prop/dummy_arms 6.60 0.00 2.90 250 1.00 break
+prop prop/dummy_head 6.60 0.00 2.90 250 1.00 break
+prop prop/barrel -7.00 0.00 5.30 20 1.00 break
+prop prop/barrel -6.90 0.00 6.15 80 1.00 break
+prop prop/crate -6.20 0.00 6.50 12 1.00 break
+prop prop/haybale 4.40 0.00 6.75 185 1.00 loose
+prop prop/haybale -4.60 0.00 7.00 170 1.00 loose
+prop prop/flagpole -5.40 0.00 8.40 200 1.00 solid
+prop prop/cart 6.60 0.00 -7.10 100 1.00 solid
+prop prop/stool -6.90 0.00 -5.20 0 1.00 loose
+prop prop/bench -6.20 0.00 -7.60 4 1.00 solid
+block 8.0 -4.3 1.15 5
+wall -9.3 9.3 9.3 9.3 5
+wall -9.3 -9 9.3 -9 8
+wall -9.3 -9 -9.3 9.3 5
+wall 9.2 -9 9.2 -3 1.7
+wall 9.2 1.6 9.2 9.3 1.7
+bound box -7.4 -6.4 7.0 6.6
+fog 30 150 .74 .84 .95
+grade clear .2
+air dust .25
+spawn player 0 -3.6 0
+spawn player -1.5 -4.0 0
+spawn enemy 0 3.6 180
+spawn enemy 2.6 4.2 200
+spawn enemy -2.6 4.2 160
+spawn enemy 5.0 .6 260
+spawn enemy -5.2 .6 100
+view menu 4.6 1.5 -4.8 -2.6 1.9 4.6 50
+view village -5.6 2.2 -4.4 6.0 1.9 3.2 50
+view butts -2.8 1.45 1.2 3.4 1.5 8.6 48
+sound yard

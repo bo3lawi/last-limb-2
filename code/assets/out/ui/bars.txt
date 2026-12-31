@@ -1,0 +1,13 @@
+# ui/bars.tex: name x y w h in dots, then the window x0 y0 x1 y1 inside it (0 0 0 0: none)
+health 0 0 256 56 52 18 240 38
+breath 0 56 256 32 18 11 238 21
+fury 0 88 256 40 20 14 236 26
+fill_health 0 128 256 16 0 0 0 0
+fill_breath 0 144 256 16 0 0 0 0
+fill_fury 0 160 256 16 0 0 0 0
+fill_lost 0 176 256 16 0 0 0 0
+slot 0 192 64 64 14 14 50 50
+slot_gold 64 192 64 64 14 14 50 50
+slot_red 128 192 64 64 14 14 50 50
+charge_off 192 192 32 32 0 0 0 0
+charge_on 192 224 32 32 0 0 0 0

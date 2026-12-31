@@ -1,0 +1,6 @@
+# ui/medals.tex: name x y w h in dots
+none 0 0 96 96
+bronze 102 0 96 96
+silver 204 0 96 96
+gold 306 0 96 96
+crown 408 0 96 96

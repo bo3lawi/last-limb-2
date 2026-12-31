@@ -1,0 +1,68 @@
+# written by tools/assets/arena_w1.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title Lower Turnip
+mesh arena/w1
+mesh arena/w1_floor
+lightmap arena/w1_light
+sky sky/w1
+sun 0.621 0.421 0.661 1.149 0.906 0.521
+above 0.299 0.309 0.466
+below 0.138 0.125 0.156
+room -4.50 -22.00 4.50 -8.00
+room -6.00 -4.00 7.00 8.00
+room 11.00 -5.00 22.00 8.00
+room 10.00 12.00 23.00 24.00
+bound box -4.50 -22.00 4.50 -8.00
+bound box -6.00 -4.00 7.00 8.00
+bound box 11.00 -5.00 22.00 8.00
+bound box 10.00 12.00 23.00 24.00
+bound box -1.70 -9.00 1.70 -3.00
+bound box 6.00 0.50 12.00 3.90
+bound box 14.50 7.00 18.00 13.00
+bound box -7.00 -14.50 -4.00 -12.00
+bound box 4.00 -19.00 7.00 -16.60
+bound box -8.60 3.00 -5.50 5.40
+bound box 0.00 7.50 2.60 10.40
+bound box 21.50 -2.00 24.60 0.60
+bound box 15.50 -8.00 18.00 -4.60
+bound box 22.50 16.00 25.40 18.60
+bound box 12.00 23.50 14.60 26.40
+door 0.00 -6.00 0 3.40
+door 9.00 2.20 90 3.40
+door 16.25 10.00 0 3.50
+gate -5.80 0 -13.25 90
+gate 5.80 0 -17.80 270
+gate -7.35 0 4.20 90
+gate 1.30 0 9.25 180
+gate 23.35 0 -0.70 270
+gate 16.75 0 -6.60 0
+gate 24.25 0 17.30 270
+gate 13.30 0 25.25 180
+prop prop/cart 3.00 0.00 -12.90 20 1.05 solid
+prop prop/cart 12.80 0.00 5.80 70 1.05 solid
+block 16.5 1.5 1.12 1.0
+block 13.20 -3.60 .75 1.0
+block 20.00 -3.40 .75 1.0
+block 20.60 5.80 .75 1.0
+prop prop/barrel -3.80 0.00 -16.60 0 1.00 break
+prop prop/barrel -3.90 0.00 -17.50 40 1.00 break
+prop prop/crate 3.90 0.00 -9.60 10 1.00 break
+prop prop/barrel -5.20 0.00 -2.60 0 1.00 break
+prop prop/crate -5.30 0.00 1.40 25 1.00 break
+prop prop/barrel 5.80 0.00 -3.00 0 1.00 break
+prop prop/barrel_boom 6.20 0.00 6.60 0 1.00 break
+prop prop/crate 11.80 0.00 -4.00 15 1.00 break
+prop prop/barrel 21.20 0.00 3.20 0 1.00 break
+prop prop/barrel_boom 21.30 0.00 4.20 0 1.00 break
+prop prop/crate 22.00 0.00 13.20 0 1.00 break
+prop prop/barrel 10.80 0.00 15.50 0 1.00 break
+prop prop/haybale -5.00 0.00 6.90 30 1.00 loose
+prop prop/haybale -4.00 0.00 7.30 100 1.00 loose
+prop prop/haybale 11.00 0.00 20.40 80 1.00 loose
+prop prop/haybale 11.20 0.00 21.80 100 1.00 loose
+fog 16 100 .95 .76 .60
+grade gold .4
+air leaves .3
+sound yard
+spawn player 0 -20.4 0
+spawn player -1.5 -20.8 0
+view menu 2.6 1.6 -20.5 -.8 1.7 -10 54

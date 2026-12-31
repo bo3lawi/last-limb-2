@@ -1,0 +1,45 @@
+# written by tools/assets/arena_snow.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Frozen Ruin
+mesh arena/snow
+mesh arena/snow_floor
+lightmap arena/snow_light
+sky sky/snow
+sun 0.784 0.353 0.510 1.206 0.899 0.387
+above 0.181 0.332 0.600
+below 0.153 0.262 0.501
+gate -8.40 0 0.75 90
+prop prop/portcullis 0.00 1.15 -8.30 0 1.00 solid
+gate 0 0 -8.80 0
+block 0.00 5.15 1.62 .8
+block -6.75 4.9 .65 3
+prop prop/brazier 6.30 0.00 2.90 0 1.00 solid
+torch 6.30 1.00 2.90 1.10
+prop prop/brazier -6.20 0.00 -2.90 0 1.00 solid
+torch -6.20 1.00 -2.90 1.10
+prop prop/barrel 6.60 0.00 -3.60 0 1.00 break
+prop prop/crate 6.90 0.00 -4.40 15 1.00 break
+block 6.3 2.9 .4 1
+block -6.2 -2.9 .4 1
+wall -7.9 7.6 7.9 7.6 1.1
+wall -7.9 -7.8 7.9 -7.8 5
+wall -7.9 -7.8 -7.9 7.6 6
+wall 7.9 -7.8 7.9 7.6 1.4
+bound box -7.0 -6.9 7.0 6.7
+fog 16 95 .78 .80 .90
+grade cold .3
+air snow .6
+block 5.4 5.6 .95 .6
+block -5.4 -5.9 .55 .8
+block -6.05 -4.7 .55 .8
+block -4.2 -6.7 .5 .7
+spawn player 0 -4.2 0
+spawn player -1.6 -4.6 0
+spawn enemy 0 2.6 180
+spawn enemy 2.6 3.0 200
+spawn enemy -2.6 3.0 160
+spawn enemy 5.2 .2 260
+spawn enemy -5.2 .2 100
+view menu -4.2 1.5 -5.0 1.6 2.2 4.6 54
+view hall 5.4 1.8 -3.8 -5.0 2.5 2.6 54
+view fountain 2.9 1.3 1.3 -1.2 1.9 6.4 54
+sound snow

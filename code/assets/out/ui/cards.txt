@@ -1,0 +1,9 @@
+# ui/cards.tex: name x y w h in dots
+common 0 0 256 384
+rare 256 0 256 384
+epic 512 0 256 384
+legendary 768 0 256 384
+seal_common 0 416 64 64
+seal_rare 64 416 64 64
+seal_epic 128 416 64 64
+seal_legendary 192 416 64 64

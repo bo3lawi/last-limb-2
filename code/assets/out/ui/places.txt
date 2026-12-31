@@ -1,0 +1,10 @@
+# ui/places.tex: name x y w h in dots; pictures of the arenas (ui_places.py)
+pit 0 0 168 120
+yard 171 0 168 120
+forest 342 0 168 120
+bridge 0 123 168 120
+crypt 171 123 168 120
+snow 342 123 168 120
+colosseum 0 246 168 120
+forge 171 246 168 120
+throne 342 246 168 120

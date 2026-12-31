@@ -1,0 +1,3 @@
+Copy of wiiuse from libogc (github.com/devkitPro/libogc), changed for Last Limb:
+- ll_ext.c/.h are new: Motion Plus and Nunchuk read together, with the calibration stored in the Motion Plus.
+- events.c hands all extension work to ll_ext.c.

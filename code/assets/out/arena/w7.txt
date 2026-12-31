@@ -1,0 +1,98 @@
+# written by tools/assets/arena_w7.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Castle
+mesh arena/w7
+mesh arena/w7_1
+mesh arena/w7_2
+mesh arena/w7_3
+mesh arena/w7_floor
+lightmap arena/w7_light
+sky sky/w7
+sun 0.331 0.883 -0.331 0.860 0.700 0.540
+above 0.848 0.603 0.439
+below 0.330 0.162 0.114
+room -5.00 -23.00 5.00 -10.00
+room -9.00 -5.50 8.00 7.00
+room 12.00 -7.00 25.00 8.00
+room 11.00 12.00 24.00 25.00
+bound box -5.00 -23.00 5.00 -10.00
+bound box -9.00 -5.50 8.00 7.00
+bound box 12.00 -7.00 25.00 8.00
+bound box 11.00 12.00 24.00 25.00
+bound box -1.70 -11.00 1.70 -4.50
+bound box 7.00 0.20 13.00 3.40
+bound box 16.60 7.00 20.00 13.00
+bound box -7.40 -18.00 -4.50 -15.60
+bound box 4.50 -14.60 7.40 -12.20
+bound box -11.40 -1.00 -8.50 1.40
+bound box -3.00 6.50 -0.60 9.40
+bound box 24.50 -2.00 27.40 0.40
+bound box 16.00 -9.40 18.40 -6.50
+bound box 23.50 17.00 26.40 19.40
+bound box 8.60 20.00 11.50 22.40
+door 0.00 -7.75 0 3.40
+door 10.00 1.80 90 3.20
+door 18.30 10.00 0 3.40
+gate -6.25 0 -16.80 90
+gate 6.25 0 -13.40 270
+gate -10.25 0 0.20 90
+gate -1.80 0 8.25 180
+gate 26.25 0 -0.80 270
+gate 17.20 0 -8.25 0
+gate 25.25 0 18.20 270
+gate 9.75 0 21.20 90
+torch -8.54 2.45 4.20 0.95
+torch -4.54 2.45 -20.50 0.95
+torch -2.54 2.45 7.00 0.95
+torch -1.06 2.45 9.40 0.95
+torch 4.54 2.45 -20.20 0.95
+torch 7.54 2.45 -2.65 0.95
+torch 11.46 2.45 17.33 0.95
+torch 11.46 2.45 22.40 0.95
+torch 12.46 2.45 5.70 0.95
+torch 17.06 2.45 8.00 0.95
+torch 23.54 2.45 14.50 0.95
+torch 23.54 2.45 22.20 0.95
+torch 24.54 2.45 2.93 0.95
+torch -1.67 2.45 -22.54 0.95
+torch -5.00 2.45 -17.54 0.95
+torch 5.00 2.45 -12.66 0.95
+torch 16.00 2.45 -6.54 0.95
+torch -5.35 2.45 -5.04 0.95
+torch 4.85 2.45 -5.04 0.95
+torch -11.40 2.45 0.94 0.95
+torch -6.00 2.45 6.54 0.95
+torch 2.27 2.45 6.54 0.95
+torch 22.50 2.45 7.54 0.95
+torch 13.80 2.45 12.46 0.95
+torch 8.60 2.45 21.94 0.95
+torch 17.50 2.45 24.54 0.95
+block -5.40 -2.40 .5 4
+block 4.40 -2.40 .5 4
+block -5.40 4.20 .5 4
+block 4.40 4.20 .5 4
+block 14.20 14.60 .5 4
+block 21.60 14.60 .5 4
+block 14.20 22.20 .5 4
+block 21.60 22.20 .5 4
+prop prop/table 13.40 0.00 -3.60 90 1.20 solid
+prop prop/table 23.60 0.00 5.00 90 1.20 solid
+prop prop/bench 14.80 0.00 -3.60 90 1.00 loose
+prop prop/bench 22.20 0.00 5.00 90 1.00 loose
+block 15.20 24.20 .7 2.4
+block 21.40 24.20 .7 2.4
+prop prop/barrel -4.20 0.00 -22.00 0 1.00 break
+prop prop/crate 4.20 0.00 -21.60 20 1.00 break
+prop prop/barrel_boom 6.90 0.00 5.80 0 1.00 break
+prop prop/crate -8.00 0.00 -4.60 10 1.00 break
+prop prop/barrel 24.00 0.00 -6.00 0 1.00 break
+prop prop/barrel 23.20 0.00 -6.30 0 1.00 break
+prop prop/barrel_boom 13.00 0.00 6.90 0 1.00 break
+prop prop/crate 12.20 0.00 13.20 0 1.00 break
+prop prop/barrel 23.00 0.00 13.00 0 1.00 break
+fog 12 70 .22 .16 .16
+grade rich .3
+air dust .5
+sound hall
+spawn player 0 -21.4 0
+spawn player -1.5 -21.8 0
+view menu 2.6 1.6 -21 -.8 1.7 -10 54

@@ -1,0 +1,149 @@
+# chars
+skin - mc/skin
+cloth tex/cloth mc/cloth
+leather tex/leather mc/leather
+steel tex/steel mc/steel shiny
+darksteel tex/steel mc/darksteel shiny
+gold tex/steel mc/gold shiny
+mail tex/mail mc/steel
+fur tex/fur mc/hair
+hair tex/hair mc/hair
+bone tex/bone mc/bone
+eye tex/eye mc/eye shiny
+eyeglow tex/eye - emissive
+ember - - emissive
+man_skin tex/man mc/skin
+man_cloth tex/man mc/cloth
+man_leather tex/man mc/leather
+man_metal tex/man mc/gold shiny
+woman_skin tex/woman mc/skin
+woman_cloth tex/woman mc/cloth
+woman_leather tex/woman mc/leather
+woman_metal tex/woman mc/gold shiny
+brute_skin tex/brute mc/skin
+brute_cloth tex/brute mc/cloth
+brute_leather tex/brute mc/leather
+brute_metal tex/brute mc/gold shiny
+skeleton_bone tex/skeleton mc/bone
+skeleton_cloth tex/skeleton mc/cloth
+skeleton_leather tex/skeleton mc/leather
+skeleton_metal tex/skeleton mc/gold shiny
+head0 tex/head0 mc/skin
+head1 tex/head1 mc/skin
+head2 tex/head2 mc/skin
+head3 tex/head3 mc/skin
+head4 tex/head4 mc/skin
+head5 tex/head5 mc/skin
+head6 tex/head6 mc/skin
+head7 tex/head7 mc/skin
+headskull tex/headskull mc/bone
+headbrute tex/headbrute mc/skin
+headghoul tex/headghoul mc/skin
+# props (weapons, shields, items, props): name texture matcap flags
+p_steel prop/t_metal mc/p_steel shiny
+p_iron prop/t_metal mc/p_iron
+p_gold prop/t_metal mc/p_gold shiny
+p_wood prop/t_wood -
+p_plank prop/t_plank -
+p_leather prop/t_leather -
+p_wrap prop/t_wrap -
+p_paint prop/t_paint -
+p_cloth prop/t_cloth - twosided
+p_stone prop/t_stone -
+p_bone prop/t_stone -
+p_straw prop/t_straw - inside=straw
+p_soft - -
+p_wet - mc/p_wet
+p_glass - mc/p_wet shiny
+g_melon - - inside=melon
+g_pumpkin - - inside=pumpkin
+g_pale - - inside=pale
+g_green - - inside=green
+g_citrus - - inside=citrus
+g_cheese - - inside=cheese
+g_ham - -
+p_ice prop/t_ice mc/p_wet shiny
+p_glow - - emissive
+# engine: what is inside of cut things, and solids without a model
+lid_flesh fx/flesh mc/flesh shiny inside=flesh
+lid_steel fx/grain mc/darksteel inside=steel
+lid_wood fx/rings mc/wood inside=wood
+lid_straw fx/grain - inside=straw
+lid_bone fx/grain mc/bone inside=bone
+lid_stone fx/grain - inside=stone
+lid_wet fx/grain mc/p_wet shiny inside=melon
+lid_soft fx/grain - inside=pale
+lid_over fx/flesh mc/flesh shiny
+solid_steel fx/grain mc/steel shiny inside=steel
+solid_wood fx/grain mc/wood inside=wood
+solid_bone fx/grain mc/bone inside=bone
+hgreat_steel tex/hgreat mc/steel shiny
+hbasc_steel tex/hbasc mc/steel shiny
+hnasal_steel tex/hnasal mc/steel shiny
+hkettle_steel tex/hkettle mc/steel shiny
+hkettle_leather tex/hkettle mc/leather
+hbarbute_steel tex/hbarbute mc/steel shiny
+hsallet_steel tex/hsallet mc/steel shiny
+hhorned_steel tex/hhorned mc/steel shiny
+hhorned_bone tex/hhorned mc/bone
+hcrown_gold tex/hcrown mc/gold shiny
+hcrown_cloth tex/hcrown mc/cloth
+hjester_cloth tex/hjester mc/cloth
+hjester_gold tex/hjester mc/gold shiny
+hhood_cloth tex/hhood mc/cloth
+hpumpkin_leather tex/hpumpkin mc/leather
+hbucket_leather tex/hbucket mc/leather
+hbucket_steel tex/hbucket mc/steel shiny
+hexec_leather tex/hexec mc/leather
+hturnip_gold tex/hturnip mc/gold shiny
+hturnip_leather tex/hturnip mc/leather
+aplate_steel tex/aplate mc/steel shiny
+adark_dark tex/adark mc/darksteel shiny
+agold_gold tex/agold mc/gold shiny
+agold_steel tex/agold mc/steel shiny
+aleather_leather tex/aleather mc/leather
+aleather_steel tex/aleather mc/steel shiny
+agambeson_cloth tex/agambeson mc/cloth
+agambeson_leather tex/agambeson mc/leather
+arags_cloth tex/arags mc/cloth
+arags_leather tex/arags mc/leather
+agladiator_leather tex/agladiator mc/leather
+agladiator_gold tex/agladiator mc/gold shiny
+agladiator_cloth tex/agladiator mc/cloth
+# arenas
+a_sand tex/a_sand -
+a_cobble tex/a_cobble -
+a_stone tex/a_stone -
+a_bricks tex/a_bricks -
+a_planks tex/a_planks -
+a_logs tex/a_logs -
+a_snow tex/a_snow -
+a_grass tex/a_grass -
+a_dirt tex/a_dirt -
+a_rock tex/a_rock -
+a_marble tex/a_marble -
+a_roof tex/a_roof -
+a_bark tex/a_bark -
+a_hay tex/a_hay -
+a_plaster tex/a_plaster -
+a_cloth tex/a_cloth - twosided
+a_plain - -
+a_leaf - - twosided
+a_glow - - emissive
+a_lava tex/a_lava - emissive scroll=0,-0.05
+a_fall tex/a_lava - emissive scroll=0,-0.45
+a_chain tex/a_chain - cutout twosided
+a_water tex/a_water - twosided scroll=0,-0.35
+a_glass tex/a_glass - emissive
+a_shaft tex/a_shaft - emissive add twosided
+a_puff tex/a_puff - emissive add twosided
+a_mist tex/a_puff - emissive add twosided
+a_sky - - emissive
+a_crowd tex/a_crowd - cutout twosided
+# captive
+cap_skin - mc/skin twosided
+cap_linen tex/cloth mc/cloth twosided
+cap_meat fx/flesh mc/flesh twosided
+cap_wet - mc/p_wet shiny
+cap_bone tex/bone mc/bone
+cap_rope tex/cloth mc/cloth

@@ -97,6 +97,10 @@ Put the wrist strap on and make some room. You will swing for real.
 
 You can look these up in the game too: pause with 1, then press Minus.
 
+## Source code
+
+The game is open source: the code is in the folder [code](code), with a page on how to build it. It is under the GNU General Public License, version 3 ([LICENSE](LICENSE)). The voices and some of the sound effects are AI generated and not covered by it.
+
 ## Credits
 
 Recorded sounds: by many kind people, mostly public domain. All names and links are in `CREDITS.txt` in the zip. Fonts: Pirata One and Alegreya Sans SC (SIL Open Font License). Built with devkitPPC and libogc (devkitPro).

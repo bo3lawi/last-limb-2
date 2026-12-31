@@ -1,0 +1,71 @@
+# written by tools/assets/arena_w2.py. Metres, degrees; yaw 0 looks along +z, 90 along +x. mesh with a second uv is multiplied by lightmap.
+title The Crooked Wood
+mesh arena/w2
+mesh arena/w2_1
+mesh arena/w2_2
+mesh arena/w2_3
+mesh arena/w2_floor
+lightmap arena/w2_light
+sky sky/w2
+sun -0.611 0.560 0.560 1.000 0.740 0.460
+above 1.602 1.043 0.774
+below 1.635 1.001 0.400
+room -4.50 -21.00 4.50 -8.00
+room -7.00 -4.00 7.00 8.00
+room -24.00 -5.00 -11.00 8.00
+room -24.00 12.00 -10.00 25.00
+bound box -4.50 -21.00 4.50 -8.00
+bound box -7.00 -4.00 7.00 8.00
+bound box -24.00 -5.00 -11.00 8.00
+bound box -24.00 12.00 -10.00 25.00
+bound box -1.70 -9.00 1.70 -3.00
+bound box -12.00 0.50 -6.00 3.70
+bound box -19.50 7.00 -16.10 13.00
+bound box -7.00 -13.00 -4.00 -10.80
+bound box 4.00 -17.50 7.00 -15.20
+bound box 6.50 1.00 9.40 3.20
+bound box -2.60 7.50 -0.40 10.40
+bound box -26.40 -1.00 -23.50 1.40
+bound box -15.60 -7.60 -13.40 -4.50
+bound box -10.50 17.00 -7.40 19.40
+bound box -26.60 20.00 -23.50 22.40
+door 0.00 -6.00 0 3.40
+door -9.00 2.10 270 3.20
+door -17.80 10.00 0 3.40
+gate -5.80 0 -11.90 90
+gate 5.80 0 -16.35 270
+gate 8.25 0 2.10 270
+gate -1.50 0 9.25 180
+gate -25.25 0 0.20 90
+gate -14.50 0 -6.35 0
+gate -8.65 0 18.20 270
+gate -25.35 0 21.20 90
+prop prop/cart 3.60 0.00 4.60 200 1.10 solid
+block -21.80 5.60 1.25 1.8
+block -21.90 -2.60 1.25 1.8
+block -12.60 6.60 1.25 1.8
+torch -17.40 0.25 2.00 2.20
+hazard fire -17.4 2.0 1.0 1.0 0
+light -17.4 1.0 2.0 1.0 .50 .18 7
+block -13.2 -2.6 .9 2.2
+wall -24.6 14.3 -21.5 13.2 1.0
+prop prop/gravestone1 -12.60 0.00 24.70 180 0.90 solid
+prop prop/gravestone2 -11.40 0.00 24.70 180 0.90 solid
+prop prop/barrel -3.80 0.00 -9.00 0 1.00 break
+prop prop/crate 3.70 0.00 -19.40 25 1.00 break
+prop prop/barrel 5.90 0.00 -3.20 0 1.00 break
+prop prop/barrel_boom -6.00 0.00 6.80 0 1.00 break
+prop prop/crate -6.20 0.00 -2.80 10 1.00 break
+prop prop/barrel -11.80 0.00 4.20 0 1.00 break
+prop prop/barrel_boom -12.00 0.00 -0.60 0 1.00 break
+prop prop/crate -22.80 0.00 3.00 0 1.00 break
+prop prop/barrel -10.90 0.00 13.00 0 1.00 break
+prop prop/barrel -23.00 0.00 24.20 0 1.00 break
+prop prop/weaponrack_full -16.80 0.00 7.40 180 1.00 solid
+fog 9 48 .46 .38 .22
+grade gold .35
+air leaves .6
+sound forest
+spawn player 0 -19.6 0
+spawn player -1.5 -20 0
+view menu 2.6 1.6 -19.5 -.8 1.7 -10 54

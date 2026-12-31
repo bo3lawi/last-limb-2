@@ -1,0 +1,25 @@
+# ui/things.tex: name x y w h in dots
+round 0 0 64 64
+buckler 64 0 64 64
+heater 128 0 64 64
+kite 192 0 64 64
+tower 256 0 64 64
+spiked 320 0 64 64
+pavise 384 0 64 64
+apple 448 0 64 64
+bread 0 64 64 64
+meat 64 64 64 64
+potion 128 64 64 64
+bandage 192 64 64 64
+bottle 256 64 64 64
+rock 320 64 64 64
+bomb 384 64 64 64
+coin 448 64 64 64
+moneybag 0 128 64 64
+key 64 128 64 64
+rose 128 128 64 64
+tomato 192 128 64 64
+chest 256 128 64 64
+candle 320 128 64 64
+barrel_boom 384 128 64 64
+pumpkin 448 128 64 64

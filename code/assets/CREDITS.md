@@ -1,0 +1,102 @@
+# Credits
+
+## Sounds
+
+All files in assets/out/snd are made by tools/assets/snd_*.py: the recordings below, cut, layered and reshaped, together with our own synthesis.
+What has no entry here was generated or synthesised for this game.
+
+### Speech
+
+- Some shouts of the crowd: Kokoro-82M by hexgrad (Apache 2.0), https://huggingface.co/hexgrad/Kokoro-82M, run with kokoro-onnx (MIT).
+
+### CC0 (public domain)
+
+- Ben Jaszczak and Brian Nelson (Still North Media), Medieval Sound Effects: sword, axe and spear swings and clashes, draws, arrows passing;
+  taken from https://github.com/blkpanfa/sidekick-sounds and https://github.com/hoffspot/conquest.
+- https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds: sound packs by rubberduck (mud, water, creatures, metal, wood, breaking, bangs, spells),
+  Kenney (kenney.nl: impacts, footsteps, cloth, books, metal), and the knife, swish and toolbox micro packs found there.
+- Crowds, Freesound recordings released CC0, through https://github.com/joepio/godot-crowd-sound (clips cheer_loop, goal_1, goal_3, ooh_1, roar_1, roar_2, roar_3, roar_4, surge):
+  itmightgetloud (829453, 829455, 829456), Sandermotions (494362), D.jones (528799), zedkah (133833), felix.blume (612131).
+- Freesound recordings released CC0, through https://github.com/hoffspot/conquest (client/sounds):
+  - Footsteps_Walk.wav by Nox_Sound, https://freesound.org/s/490951/ (CC0)
+  - Footsteps_Wood_Walk_Mono.wav by Nox_Sound, https://freesound.org/s/543685/ (CC0)
+  - Footsteps_Mountain_Boots_Gravel_Mono.wav by Nox_Sound, https://freesound.org/s/556002/ (CC0)
+  - Footsteps_Mountain_Boots_Grass_Mono.wav by Nox_Sound, https://freesound.org/s/556042/ (CC0)
+  - Footsteps_Mountain_Boots_Rock_Walk_Sequence_Mono.wav by Nox_Sound, https://freesound.org/s/558472/ (CC0)
+  - Footsteps_Mountain_Boots_Wet_Sand_Sequence_Mono.wav by Nox_Sound, https://freesound.org/s/564893/ (CC0)
+  - Footsteps_Mountain_Boots_Snow_Walk_Mono.wav by Nox_Sound, https://freesound.org/s/613849/ (CC0)
+  - chainmail1 by artisticdude, https://opengameart.org/content/rpg-sound-pack (CC0)
+  - chainmail2 by artisticdude, https://opengameart.org/content/rpg-sound-pack (CC0)
+  - Tunis Medina, Handwerker und Stimmen.wav by scholzn, https://freesound.org/people/scholzn/sounds/112291/ (CC0)
+  - A tree is creaking in the patagonian forest of Argentina in a deep creaky sound. (Argentina, Tierra del Fuego). by felix.blume, https://freesound.org/people/felix.blume/sounds/140047/ (CC0)
+  - Dry grass rustling in the wind, in the desert of Chile. by felix.blume, https://freesound.org/people/felix.blume/sounds/146436/ (CC0)
+  - Wind singing in the mountain, some night cricket in background by felix.blume, https://freesound.org/people/felix.blume/sounds/165526/ (CC0)
+  - big wooden door open close.wav by Denis Chapon, https://freesound.org/people/Denis Chapon/sounds/191814/ (CC0)
+  - Four_Voices_Whispering_6.wav by geoneo0, https://freesound.org/people/geoneo0/sounds/193812/ (CC0)
+  - human grunts 3 by Halgrimm, https://freesound.org/people/Halgrimm/sounds/218895/ (CC0)
+  - Male Aggressive Growls by Kodack, https://freesound.org/people/Kodack/sounds/257358/ (CC0)
+  - Open and Close an iron gate by launemax, https://freesound.org/people/launemax/sounds/274767/ (CC0)
+  - SFX_Voice_Grunts_Male_Close_MidLength_1.wav by aphexx_, https://freesound.org/people/aphexx_/sounds/347337/ (CC0)
+  - Distant Thunder by richwise, https://freesound.org/people/richwise/sounds/361401/ (CC0)
+  - Bag of chainmail chunks by kermite607, https://freesound.org/people/kermite607/sounds/361798/ (CC0)
+  - Drops in the small cave by Selector, https://freesound.org/people/Selector/sounds/402929/ (CC0)
+  - Grunt2 - Death Pain.wav by tonsil5, https://freesound.org/people/tonsil5/sounds/416838/ (CC0)
+  - Sound of someone sharping his metal knife on a grindstone by florianreichelt, https://freesound.org/people/florianreichelt/sounds/423443/ (CC0)
+  - room tone cellar dead quiet- use very low breath tone.flac by kyles, https://freesound.org/people/kyles/sounds/451170/ (CC0)
+  - Male Grunting In Pain by elynch0901, https://freesound.org/people/elynch0901/sounds/464486/ (CC0)
+  - Coins Shake - 1 by SpaceJoe, https://freesound.org/people/SpaceJoe/sounds/485766/ (CC0)
+  - Coins Shake - 2 by SpaceJoe, https://freesound.org/people/SpaceJoe/sounds/485767/ (CC0)
+  - Few Coins Move - 2 by SpaceJoe, https://freesound.org/people/SpaceJoe/sounds/485772/ (CC0)
+  - Face Punch, Body Impact, 4x by Kinoton, https://freesound.org/people/Kinoton/sounds/503277/ (CC0)
+  - Male Fight Grunts by ale-batec, https://freesound.org/people/ale-batec/sounds/511023/ (CC0)
+  - knight-walking-on-hard-ground.wav by fabian13cz, https://freesound.org/people/fabian13cz/sounds/511503/ (CC0)
+  - crows (in cherry tree) by Setuniman, https://freesound.org/people/Setuniman/sounds/528871/ (CC0)
+  - Ambiance_Wind_Forest_Trees_Loop_01.wav by Nox_Sound, https://freesound.org/people/Nox_Sound/sounds/530908/ (CC0)
+  - ARROW_TARGET_IMPACT_SINGLE_ARCHERY_04.wav by JoeDinesSound, https://freesound.org/people/JoeDinesSound/sounds/534943/ (CC0)
+  - ARROW_TARGET_IMPACT_SINGLE_ARCHERY_01.wav by JoeDinesSound, https://freesound.org/people/JoeDinesSound/sounds/534946/ (CC0)
+  - ARROW_TARGET_IMPACT_SINGLE_ARCHERY_06.wav by JoeDinesSound, https://freesound.org/people/JoeDinesSound/sounds/534947/ (CC0)
+  - ARROW_TARGET_IMPACT_SINGLE_ARCHERY_05.wav by JoeDinesSound, https://freesound.org/people/JoeDinesSound/sounds/534948/ (CC0)
+  - vocals panting.WAV by myfreesoundaccount1998, https://freesound.org/people/myfreesoundaccount1998/sounds/543243/ (CC0)
+  - MugClinks.wav by sidequesting, https://freesound.org/people/sidequesting/sounds/547489/ (CC0)
+  - Foley_Cloth_Movement_Jacket_96khz.wav by Nox_Sound, https://freesound.org/people/Nox_Sound/sounds/555307/ (CC0)
+  - fire crackles by florianreichelt, https://freesound.org/people/florianreichelt/sounds/563766/ (CC0)
+  - Power Kick, Body Impact, 7x by Kinoton, https://freesound.org/people/Kinoton/sounds/586841/ (CC0)
+  - horse.mp3 by 3bagbrew, https://freesound.org/people/3bagbrew/sounds/59569/ (CC0)
+  - Quick running breathing and panting.wav by Lashim, https://freesound.org/people/Lashim/sounds/609482/ (CC0)
+  - bellows.wav by noisymichael, https://freesound.org/people/noisymichael/sounds/613613/ (CC0)
+  - Ambiance_Nature_Night_Cricket_Calm_Loop_Stereo.wav by Nox_Sound, https://freesound.org/people/Nox_Sound/sounds/637083/ (CC0)
+  - fire small campfire crackling short +air tone.flac by kyles, https://freesound.org/people/kyles/sounds/637523/ (CC0)
+  - Campfire (Position 1) by SKrafft, https://freesound.org/people/SKrafft/sounds/681366/ (CC0)
+  - Common Firecrest Song by Sacha.Julien, https://freesound.org/people/Sacha.Julien/sounds/724597/ (CC0)
+  - Madeiran chaffinch song short by Sacha.Julien, https://freesound.org/people/Sacha.Julien/sounds/725051/ (CC0)
+  - Wet Towel on Body Slap/Hit (Source Material) by qubodup, https://freesound.org/people/qubodup/sounds/74476/ (CC0)
+  - Hits & Fight - Punching by Vrymaa, https://freesound.org/people/Vrymaa/sounds/753427/ (CC0)
+  - Leather jacket - Dress undress by Vrymaa, https://freesound.org/people/Vrymaa/sounds/770050/ (CC0)
+  - Cooking pot - Roll & place by Vrymaa, https://freesound.org/people/Vrymaa/sounds/775016/ (CC0)
+  - Throwing weapon - Metal impact by Vrymaa, https://freesound.org/people/Vrymaa/sounds/794215/ (CC0)
+  - Drinking from bottle by Vrymaa, https://freesound.org/people/Vrymaa/sounds/805468/ (CC0)
+  - Run & Fall - Wooden surface by Vrymaa, https://freesound.org/people/Vrymaa/sounds/810885/ (CC0)
+  - Blackbird (isolated) by richwise, https://freesound.org/people/richwise/sounds/811988/ (CC0)
+  - impactPlate_light_000 by Kenney (kenney.nl), https://kenney.nl/assets/impact-sounds (CC0)
+  - impactPlate_light_001 by Kenney (kenney.nl), https://kenney.nl/assets/impact-sounds (CC0)
+  - impactPlate_light_002 by Kenney (kenney.nl), https://kenney.nl/assets/impact-sounds (CC0)
+  - impactPlate_light_003 by Kenney (kenney.nl), https://kenney.nl/assets/impact-sounds (CC0)
+  - Bison rut: bulls bellowing (Mary Mountain Trail) by NPS/Jennifer Jerrett, https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm (public domain)
+  - vial-glass-round-uncork-01 by Jan Schupke ('Vehicle', vehiclemusic.eu), https://opengameart.org/content/fantasy-accessory-sfx-library (CC0)
+  - vial-glass-round-uncork-02 by Jan Schupke ('Vehicle', vehiclemusic.eu), https://opengameart.org/content/fantasy-accessory-sfx-library (CC0)
+  - English Longbow Shoot by Ben Jaszczak & Brian Nelson (Still North Media), https://opengameart.org/content/medieval-sound-effects-weapon-textures (CC0)
+  - Sabre Norse Sword Blade on Blade by Ben Jaszczak & Brian Nelson (Still North Media), https://opengameart.org/content/medieval-sound-effects-weapon-impacts (CC0)
+  - Sabre Swing by Ben Jaszczak & Brian Nelson (Still North Media), https://opengameart.org/content/medieval-sound-effects-weapon-textures (CC0)
+  - Seax Draw Fast by Ben Jaszczak & Brian Nelson (Still North Media), https://opengameart.org/content/medieval-sound-effects-weapon-textures (CC0)
+  - Seax Spear Blade on Haft by Ben Jaszczak & Brian Nelson (Still North Media), https://opengameart.org/content/medieval-sound-effects-weapon-impacts (CC0)
+  - Idiophones/Struck Idiophones/Anvil/Anvil_Hit1_v3_rr1_Mid.wav by Versilian Studios (Sam Gossner), https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Anvil (CC0)
+  - Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v2_rr1_Mid.wav by Versilian Studios (Sam Gossner), https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Anvil (CC0)
+  - Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v3_rr1_Mid.wav by Versilian Studios (Sam Gossner), https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Anvil (CC0)
+  - Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v2_rr1_Mid.wav by Versilian Studios (Sam Gossner), https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Anvil (CC0)
+  - Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v3_rr1_Mid.wav by Versilian Studios (Sam Gossner), https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Anvil (CC0)
+- "Chains rattling 2" by cribbler, https://freesound.org/people/cribbler/sounds/370877/ (through https://github.com/mayerwin/halloween-soundboard; trimmed, pitched, layered)
+- "Choking" by Breviceps, https://freesound.org/people/Breviceps/sounds/444723/ (through https://github.com/mayerwin/halloween-soundboard; trimmed, pitched, layered)
+- "Gasp 2" by Dvideoguy, https://freesound.org/people/Dvideoguy/sounds/207779/ (through https://github.com/mayerwin/halloween-soundboard; trimmed, pitched, layered)
+- "Gasp 3" by bacruz666, https://freesound.org/people/bacruz666/sounds/341908/ (through https://github.com/mayerwin/halloween-soundboard; trimmed, pitched, layered)
+- "Maniacal laugh" by craiggroshek, https://freesound.org/people/craiggroshek/sounds/179924/ (through https://github.com/mayerwin/halloween-soundboard; trimmed, pitched, layered)
+- "Owl hoot" by Anthousai, https://freesound.org/people/Anthousai/sounds/398734/ (through https://github.com/mayerwin/halloween-soundboard; trimmed, pitched, layered)
