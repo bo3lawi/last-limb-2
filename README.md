@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/7ef7ffbc-320d-454f-9f2e-58de3f628824
+
 # Last Limb 2
 
 <img src="cover.jpg" width="280" align="right" alt="Cover: an arm holding up a sword in front of a pale sun">
@@ -6,9 +10,6 @@ A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus
 
 **[Download the game (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 24)
 
-[![The trailer, silent, 36 seconds](trailer.webp)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2-trailer.mp4)
-
-The trailer runs without sound here. **[Download it with sound (mp4, 34 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2-trailer.mp4)**
 
 **Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way.
 
