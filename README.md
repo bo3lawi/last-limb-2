@@ -13,7 +13,7 @@ A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus
 
 **Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way.
 
-**Trying it on a real Wii?** It has never been tested on one. Since version 21 it saves only to the SD card or USB stick, in the folder you started it from, and is built to write nothing to the Wii's internal memory (NAND). With no card in, it says so and saves nothing. This was checked in Dolphin, by making the game believe it runs on a real Wii. In Dolphin it saves in your user folder, under `Wii/shared2`.
+**It does not start on a real Wii yet.** For now the game only runs in Dolphin: the program is too big for the Homebrew Channel. A version that fits is being worked on. The game already writes nothing to the Wii's internal memory (NAND). On a console it will save only to the SD card or USB stick. In Dolphin it saves in your user folder, under `Wii/shared2`.
 
 This game is 100% vibecoded with Claude.
 
@@ -31,8 +31,8 @@ Is it safe? The game is a `.dol` file. That is a Wii program that runs inside Do
 - A sensor bar is optional. The game works without one.
 
 Tested so far: only in Dolphin on Windows, with third-party MotionPlus remotes.
-Original Nintendo remotes should work but have not been tried. The game has never
-been run on a real Wii. If you try either one, please tell me what happened.
+Original Nintendo remotes should work but have not been tried. If you try one,
+please tell me what happened.
 
 ## How to start
 
