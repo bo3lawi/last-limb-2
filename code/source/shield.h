@@ -16,8 +16,8 @@ struct ShieldHand {
 		float k = !ok ? (off > .45f || swing > 7 ? .8f : 3) : calm < .10f ? 4 : 16;
 		f = lerp(f, a, fminf(1, k * dt)); g = len(f); if (g < .3f) return;
 		up_ = asinf(clampf(-f.z / g, -1, 1)); side_ = asinf(clampf(-f.x / g, -1, 1));
-		auto place = [](float d) { const float dead = .10f, full = .62f; float m = fabsf(d); return m < dead ? 0 : (d > 0 ? 1.f : -1.f) * fminf(1, (m - dead) / (full - dead)); };   /* 6 degrees of peace, all the way at 36 */
-		float u = place(up_ - refUp), s = place(side_ - refSide), most = 5.5f * dt;   /* an arm needs a moment too */
+		auto place = [](float d) { const float dead = .06f, full = .62f; float m = fabsf(d); return m < dead ? 0 : (d > 0 ? 1.f : -1.f) * fminf(1, (m - dead) / (full - dead)); };   /* 3 degrees of peace, all the way at 36 */
+		float u = place(up_ - refUp), s = place(side_ - refSide), most = 7 * dt;   /* an arm needs a moment too */
 		up += clampf(u - up, -most, most); side += clampf(s - side, -most, most);
 	}
 	/* the way it is held now is the middle, unless it just hangs down */

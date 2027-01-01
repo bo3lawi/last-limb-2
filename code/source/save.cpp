@@ -1,5 +1,6 @@
 #include "save.h"
 #include "input.h"
+#include "assets.h"
 #include <gccore.h>
 #include <string.h>
 #include <stdio.h>
@@ -9,6 +10,8 @@
 #include <ogc/usbstorage.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <fcntl.h>
+#include <ogc/lwp_watchdog.h>
 #endif
 
 /* Where everything lies. In Dolphin: files under /shared2 of its pretended Wii, as always. On a real Wii: only the SD card or a USB
@@ -44,24 +47,44 @@ static bool cardWrite(const char *path, const void *data, u32 size) {
 	bool ok = fwrite(data, 1, size, f) == size; ok &= !fclose(f); if (!ok) { unlink(onCard(path, ".new")); return false; }
 	unlink(onCard(path)); return !rename(onCard(path, ".new"), onCard(path));
 }
+static bool dolphin; static int packed = PACK_NOCARD; static void (*packHow)(float);
+static void packRead() {
+	if (packed == PACK_GOOD) return;
+	u32 size, at = 0; u8 *to = assetsSpace(size); struct stat st; const char *name = onCard("sounds.pak");
+	const int f = open(name, O_RDONLY); if (f < 0) { if (packed == PACK_NOCARD) packed = PACK_MISSING; SYS_Report("LL no %s\n", name); return; }
+	packed = PACK_WRONG; const u64 t = gettime();
+	if (!fstat(f, &st) && (u32)st.st_size == size) while (at < size) {
+		if (packHow) packHow(at / (float)size);
+		const u32 n = size - at > 1 << 20 ? 1 << 20 : size - at; if (read(f, to + at, n) != (int)n) break; at += n;
+	}
+	close(f); if (at == size) { DCFlushRange(to, size); packed = PACK_GOOD; }
+	SYS_Report("LL %s: %u of %u bytes in %u ms\n", name, (unsigned)at, (unsigned)size, (unsigned)ticks_to_millisecs(gettime() - t));
+}
 static bool tryCard(int kind, const char *name, const DISC_INTERFACE *io, const char *self) {
 	if (!fatMountSimple(name, io)) return false;
 	const u32 n = strlen(name); const char *slash = strrchr(self, '/');
 	if (!strncmp(self, name, n) && self[n] == ':' && slash && slash - self < (int)sizeof base - 1 && slash[-1] != ':') { memcpy(base, self, slash - self); base[slash - self] = 0; }
 	else { char d[24]; snprintf(d, sizeof d, "%s:/apps", name); mkdir(d, 0777); snprintf(base, sizeof base, "%s/last-limb-2", d); mkdir(base, 0777); }
-	/* a card that is locked is as good as none */
+	packRead();
+	/* to save, a card that is locked is as good as none */
 	FILE *f = fopen(onCard("test.tmp"), "wb"); if (!f) { fatUnmount(name); base[0] = 0; return false; } fclose(f); unlink(onCard("test.tmp"));
 	where = kind; return true;
 }
 static void place(const char *self) {
+	static bool done; if (done) return; done = true;
 	s32 d = -1;
 #ifndef LL_CARD      /* test builds: as on a real Wii */
 	d = IOS_Open("/dev/dolphin", 0);
 #endif
-	if (d >= 0) { IOS_Close(d); where = ISFS_Initialize() >= 0 ? SAVE_DOLPHIN : SAVE_NOWHERE; }
+	if (d >= 0) { dolphin = true; IOS_Close(d); where = ISFS_Initialize() >= 0 ? SAVE_DOLPHIN : SAVE_NOWHERE; }
 	else { const bool usb = !strncmp(self, "usb", 3);      /* first where the game was started from */
 		if (!(usb && tryCard(SAVE_USB, "usb", &__io_usbstorage, self)) && !tryCard(SAVE_SD, "sd", &__io_wiisd, self) && !usb) tryCard(SAVE_USB, "usb", &__io_usbstorage, self); }
 	SYS_Report("LL saving: %s %s\n", where == SAVE_DOLPHIN ? "Dolphin" : where ? "card" : "nowhere", base);
+}
+int savePack(const char *self, void (*how)(float)) {
+	packHow = how; place(self ? self : "");
+	if (dolphin) packed = PACK_GOOD;      /* lastlimb.dol brings it along; boot.dol alone does not, and assetsSounds sees that */
+	return packed == PACK_GOOD && !assetsSounds() ? PACK_MISSING : packed;
 }
 #else
 static s32 cardRead(const char *, void *, u32) { return -1; }

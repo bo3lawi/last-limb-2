@@ -17,11 +17,11 @@ WHAT YOU NEED
 - A sensor bar is optional. The game works without one.
 
 Tested so far: only in Dolphin on Windows, with third-party MotionPlus remotes.
-Original Nintendo remotes should work but have not been tried. The game has never
-been run on a real Wii. If you try either one, please tell me what happened.
-On a real Wii the game saves only to the SD card or USB stick, in the folder it was
-started from. It never writes to the Wii's internal memory (NAND). With no card in,
-it says so and saves nothing.
+Original Nintendo remotes should work but have not been tried. If you try one,
+please tell me what happened.
+
+This file does not start on a real Wii. There is a separate test download for that,
+Last-Limb-2-Wii.zip, on the same page.
 
 
 HOW TO START

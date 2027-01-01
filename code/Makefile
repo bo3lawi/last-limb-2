@@ -18,8 +18,8 @@ ASSETS  := $(shell find assets/out -type f 2>/dev/null)
 lastlimb.dol: $(BUILD)/lastlimb.elf data/sounds.pak tools/assets/dol_add.py
 	elf2dol $< $(BUILD)/main.dol
 	python3 tools/assets/dol_add.py $(BUILD)/main.dol data/sounds.pak $(SND_AT) $@
-$(BUILD)/lastlimb.elf: $(OBJ)
-	$(CXX) $(MACHDEP) -g $^ -Wl,--defsym=assets_snd=$(SND_AT) -Wl,--wrap=IOS_Write -L$(OGC)/lib/wii -lasnd -lfat -lbte -logc -lm -o $@
+$(BUILD)/lastlimb.elf: $(OBJ) data/sounds.pak
+	$(CXX) $(MACHDEP) -g $(OBJ) -Wl,--defsym=assets_snd=$(SND_AT) -Wl,--defsym=assets_snd_size=$$(stat -c %s data/sounds.pak) -Wl,--wrap=IOS_Write -L$(OGC)/lib/wii -lasnd -lfat -lbte -logc -lm -o $@
 $(BUILD)/%.o: source/%.cpp $(wildcard source/*.h) $(BUILD)/font_bin.o
 	$(CXX) $(FLAGS) -std=gnu++20 -Wall -fno-exceptions -fno-rtti $(INC) -c $< -o $@
 $(BUILD)/wu_%.o: wiiuse/%.c wiiuse/ll_ext.h

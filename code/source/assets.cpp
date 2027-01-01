@@ -5,9 +5,10 @@
 #include <string.h>
 #include <stdio.h>
 extern "C" const u8 assets_pak[];
-/* The sounds are a pack of their own, together with the long levels of the story. The loader puts it at the end of MEM2 (SND_AT in the Makefile) and sounds are played from there: no copy, and MEM1 has room.
+/* The sounds are a pack of their own, together with the long levels of the story. It lies at the end of MEM2 (SND_AT in the Makefile) and sounds are played from there: no copy, and MEM1 has room.
+ * In lastlimb.dol the loader puts it there. The Homebrew Channel takes nothing for MEM2 and no more than 20 MB, so on a real Wii the game reads sounds.pak from the card (savePack in save.cpp).
  * In the programs for the PC there is only the one pack with everything */
-extern "C" __attribute__((weak)) const u8 assets_snd[];
+extern "C" __attribute__((weak)) const u8 assets_snd[], assets_snd_size[];     /* the second is a number, not a place */
 static u32 rd32(const u8 *p) { return (u32)p[0] << 24 | p[1] << 16 | p[2] << 8 | p[3]; }
 static u32 rd16(const u8 *p) { return p[0] << 8 | p[1]; }
 
@@ -22,6 +23,12 @@ static void poolInit() {
 	pool = (u8 *)lo; SYS_SetArena2Lo((void *)(lo + poolSize));
 #else
 	poolSize = 38 * 1024 * 1024; pool = (u8 *)memalign(32, poolSize);
+#endif
+#ifdef LL_DIRT     /* test: a real Wii does not begin with empty memory */
+	memset(pool, 0xA5, poolSize); memset(SYS_GetArena1Lo(), 0xA5, (u32)SYS_GetArena1Hi() - (u32)SYS_GetArena1Lo()); memset(SYS_GetArena2Lo(), 0xA5, (u32)SYS_GetArena2Hi() - (u32)SYS_GetArena2Lo());
+#ifdef LL_CARD
+	memset((void *)assets_snd, 0xA5, (u32)assets_snd_size);
+#endif
 #endif
 	Block *b = (Block *)pool; memset(b, 0, sizeof *b); b->size = poolSize;
 }
@@ -82,9 +89,20 @@ void assetsInit() {
 	if (!pool) poolInit();
 	if (memcmp(assets_pak, "LLPK", 4)) { SYS_Report("LL pack is broken\n"); kept = (Kept *)calloc(1, sizeof(Kept)); return; }
 	count = mainCount = rd32(assets_pak + 4);
-	if (assets_snd) { if (memcmp(assets_snd, "LLPK", 4)) SYS_Report("LL pack of the sounds is broken\n"); else count += rd32(assets_snd + 4); }
 	kept = (Kept *)calloc(count + 1, sizeof(Kept));
-	SYS_Report("LL pack: %u things and %u sounds, pool %u KB\n", (unsigned)mainCount, (unsigned)(count - mainCount), (unsigned)poolSize / 1024);
+	SYS_Report("LL pack: %u things, pool %u KB\n", (unsigned)mainCount, (unsigned)poolSize / 1024);
+}
+#ifdef GEKKO
+u8 *assetsSpace(u32 &size) { size = (u32)assets_snd_size; return (u8 *)assets_snd; }
+#endif
+bool assetsSounds() {
+	if (!kept) assetsInit();
+	if (!assets_snd || count > mainCount) return true;
+	if (memcmp(assets_snd, "LLPK", 4)) return false;
+	const u32 n = rd32(assets_snd + 4); if (!n || n > 20000) return false;
+	Kept *k = (Kept *)calloc(count + n + 1, sizeof(Kept)); if (!k) return false;
+	memcpy(k, kept, count * sizeof(Kept)); free(kept); kept = k; count += n;
+	SYS_Report("LL pack of the sounds: %u things\n", (unsigned)n); return true;
 }
 static int find(const char *name) {
 	if (!kept) assetsInit();

@@ -557,7 +557,7 @@ void sceneShadows() {
 	}
 	if (!n || lightSun.x + lightSun.y + lightSun.z < .05f) return;
 	float need = fmaxf(x1 - x0, y1 - y0) * .5f + .25f; static float half = 4; half = need > half ? need : fmaxf(need, half - .05f); half = clampf(half, 2.5f, 9);
-	if (!shadowA) { shadowA = (u8 *)mem2New(SOFT * SOFT * 2); shadowB = (u8 *)mem2New(SOFT * SOFT * 2); if (!shadowA || !shadowB) return; GX_InitTexObj(&texA, shadowA, SOFT, SOFT, GX_TF_IA8, GX_CLAMP, GX_CLAMP, GX_FALSE); GX_InitTexObj(&texB, shadowB, SOFT, SOFT, GX_TF_IA8, GX_CLAMP, GX_CLAMP, GX_FALSE); GX_InitTexObjLOD(&texA, GX_LINEAR, GX_LINEAR, 0, 0, 0, GX_FALSE, GX_FALSE, GX_ANISO_1); GX_InitTexObjLOD(&texB, GX_LINEAR, GX_LINEAR, 0, 0, 0, GX_FALSE, GX_FALSE, GX_ANISO_1); }
+	if (!shadowA) { shadowA = (u8 *)mem2New(SOFT * SOFT * 2); shadowB = (u8 *)mem2New(SOFT * SOFT * 2); if (!shadowA || !shadowB) return; DCFlushRange(shadowA, SOFT * SOFT * 2); DCFlushRange(shadowB, SOFT * SOFT * 2); GX_InitTexObj(&texA, shadowA, SOFT, SOFT, GX_TF_IA8, GX_CLAMP, GX_CLAMP, GX_FALSE); GX_InitTexObj(&texB, shadowB, SOFT, SOFT, GX_TF_IA8, GX_CLAMP, GX_CLAMP, GX_FALSE); GX_InitTexObjLOD(&texA, GX_LINEAR, GX_LINEAR, 0, 0, 0, GX_FALSE, GX_FALSE, GX_ANISO_1); GX_InitTexObjLOD(&texB, GX_LINEAR, GX_LINEAR, 0, 0, 0, GX_FALSE, GX_FALSE, GX_ANISO_1); }
 	/* whole steps of the picture, or the edges would swim */
 	float step = half * 2 / SOFT, cx = floorf((x0 + x1) * .5f / step) * step, cy = floorf((y0 + y1) * .5f / step) * step; sun.mid = sun.right * cx + sun.up * cy; sun.half = half; sun.on = true;
 	M34 save; memcpy(save, view, sizeof save); V3 eye = sun.mid + d * 30; const V3 k[3] = {sun.right, sun.up, d};

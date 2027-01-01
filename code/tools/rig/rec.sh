@@ -6,8 +6,6 @@ HERE=$(cd $(dirname $0); pwd); . $HERE/env.sh $1; D=$RIG/rec; O=$(realpath -m $3
 if [ -z "$SKIP" ]; then
 	W=$(cat $D/flags 2>/dev/null); [ "$W" = "$F" ] || for f in $(grep -l LL_ source/*.cpp); do rm -f $D/src/build/$(basename $f .cpp).o; done; echo "$F" > $D/flags
 	rm -rf $D/src/source; tar cf - --exclude=./build --exclude='*.dol' --exclude='*.elf' --exclude=.git --exclude=data/sounds.pak --exclude=tools/cover --exclude=tools/assets/eleven . | tar xf - -C $D/src
-	# the crowd's shouts of the free ElevenLabs plan may not be sold: films do without them (and without the announcer, see announce())
-	(cd $D/src/assets/out/snd/amb && for n in 1 3; do cp crowd_small_bit_0.snd crowd_small_bit_$n.snd; done; for n in 0 1 3; do cp crowd_big_bit_2.snd crowd_big_bit_$n.snd; done; touch crowd_*.snd)
 	rm -f $D/src/lastlimb.dol; (cd $D/src && JOBS=${JOBS:-2} nice ./build.sh "EXTRA=$F" 2>&1 | grep -E "rror|not found|undefined"); [ -f $D/src/lastlimb.dol ] || { echo "BUILD FAILED"; exit 1; }
 fi
 [ -n "$BUILDONLY" ] && exit; rm -rf $D/emu/Dump; user $D/emu 0

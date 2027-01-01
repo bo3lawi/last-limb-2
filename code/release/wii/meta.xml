@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+	<name>Last Limb 2</name>
+	<coder>100% vibecoded with Claude</coder>
+	<version>VERSION</version>
+	<release_date>DATE</release_date>
+	<short_description>Medieval sword fighting, MotionPlus</short_description>
+	<long_description>Your hand is the sword: the blade in the game follows the remote.
+
+WARNING: lots of cartoon blood, and limbs come off.
+
+Needs a Wii Remote with MotionPlus. A Nunchuk is optional but nice.
+Saves only to this folder on the card, never to the memory of the Wii.
+The file sounds.pak has to stay beside boot.dol.</long_description>
+</app>

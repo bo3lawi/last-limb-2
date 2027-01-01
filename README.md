@@ -8,21 +8,24 @@ https://github.com/user-attachments/assets/7ef7ffbc-320d-454f-9f2e-58de3f628824
 
 A homebrew sword fighting game for the Wii, made for Wii Remotes with MotionPlus. Your hand is the sword: the blade in the game follows the remote.
 
-**[Download the game (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 24)
+**[Download for Dolphin (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2.zip)** (version 27)
+
+**[Download for a real Wii (zip, 35 MB)](https://github.com/bo3lawi/last-limb-2/raw/main/Last-Limb-2-Wii.zip)** (version 27, untested, see below)
 
 
 **Blood warning:** lots of cartoon blood, and limbs come off. You can turn the blood down or off in the options. Limbs come off either way.
 
-**It does not start on a real Wii yet.** For now the game only runs in Dolphin: the program is too big for the Homebrew Channel. A version that fits is being worked on. The game already writes nothing to the Wii's internal memory (NAND). On a console it will save only to the SD card or USB stick. In Dolphin it saves in your user folder, under `Wii/shared2`.
+**The real Wii version is a test.** Nobody has run it on a console yet. Versions up to 24 were too big for the Homebrew Channel. This one fits, and it was checked in Dolphin by making the game believe it runs on a real Wii. If you try it, please tell me how far it gets. How to start it is [below](#on-a-real-wii-test-version).
 
 This game is 100% vibecoded with Claude.
 
-Is it safe? The game is a `.dol` file. That is a Wii program that runs inside Dolphin, not a Windows program. SHA-256 of the zip:
-`b19a9b1cbea8de8e500074922451a1e59afa6c871b0629f76525173f1227418f`
+Is it safe? The game is a `.dol` file. That is a Wii program, not a Windows program. SHA-256 of the zips:
+- `Last-Limb-2.zip`: `563d98ea5af3d3cb9d409ec64d42e810d1403788dd0bcbd4fca8956f1ee39ce7`
+- `Last-Limb-2-Wii.zip`: `c6fd03dd34b26384afb602c9274b1efa58b1a38fd2240890397904fa8e5ff633`
 
 ## What you need
 
-- Dolphin (https://dolphin-emu.org) on a computer that runs it well.
+- Dolphin (https://dolphin-emu.org) on a computer that runs it well, or a Wii for the test version.
 - One real Wii Remote with MotionPlus. That is a Wii Remote Plus (MotionPlus is
   built in), or an older Wii Remote with the MotionPlus adapter plugged in.
   The third-party MotionPlus remotes I tried work too.
@@ -34,7 +37,7 @@ Tested so far: only in Dolphin on Windows, with third-party MotionPlus remotes.
 Original Nintendo remotes should work but have not been tried. If you try one,
 please tell me what happened.
 
-## How to start
+## How to start in Dolphin
 
 1. Unzip everything. Keep the .dol and the two .png files together in one folder.
 2. In Dolphin, open Controllers and connect your remote in one of two ways:
@@ -50,6 +53,14 @@ please tell me what happened.
 5. Play the tutorial first. It is under Training.
 
 Put the wrist strap on and make some room. You will swing for real.
+
+## On a real Wii (test version)
+
+1. You need the Homebrew Channel, an SD card or USB stick, and a Wii Remote with MotionPlus.
+2. Unzip `Last-Limb-2-Wii.zip` and copy the folder `apps` onto the card. `boot.dol` and `sounds.pak` have to stay together in `apps/last-limb-2`.
+3. Start Last Limb 2 in the Homebrew Channel. It loads for a few seconds first.
+
+It saves only into its own folder on the card and is built to write nothing to the Wii's internal memory (NAND). In Dolphin it saves in your user folder, under `Wii/shared2`.
 
 ## If the sword points the wrong way
 

@@ -93,6 +93,7 @@ struct Fighter {
 	u8 btn, tapDir; float btnT, tapT; bool cUsed, bUsed; float throwT;   /* buttons, see moves.cpp */
 	float hazard; V3 firm;                     /* rest before a trap hurts again; the last safe place he stood on */
 	bool noShield; float stir = 0; V3 stirAt = {0, 0, 0};      /* stir: seconds since he moved the shield quickly, counts down */ u8 shieldKind; s8 shieldAt = -1;      /* a player without his shield; what kind he picked up, 0 his own; the item it is while it lies about, -1 none */
+	float yield = 0, room = 0, hiding = 0;     /* the shield makes room for the sword arm, metres; room: how far a calm sword hand keeps to the outside of it; blocks one after the other while he only hides behind it */
 	int offW;                                  /* `two`: what the left hand holds: the same as the right one, or a parrying dagger */
 };
 extern Fighter fighters[MAXF];

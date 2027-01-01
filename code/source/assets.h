@@ -4,6 +4,8 @@
  * when somebody first asks for it. Names are paths below assets/out; the ending may be left out where it is clear.
  * Nothing here ever stops the game: what is missing is reported once in the log and comes back as NULL, "" or -1. */
 void assetsInit();                                      /* first of all, before anything else asks for memory */
+u8 *assetsSpace(u32 &size);                             /* where sounds.pak has to lie, and how long it is exactly */
+bool assetsSounds();                                    /* it lies there: from now on its names are found too. false: it does not */
 bool assetHas(const char *name);                        /* with its ending: "snd/clang.snd" */
 const u8 *assetData(const char *name, u32 &size);       /* raw bytes, 32 byte aligned, big endian; they stay until assetDrop */
 const char *assetText(const char *name);                /* "arena/pit" or "arena/pit.txt", ended by 0; "" when missing */

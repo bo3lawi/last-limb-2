@@ -251,8 +251,31 @@ static void fight(const Nav &nav, float dt) {        /* the first step also whil
 #ifdef LL_WALK
 void walkInit(); bool walkStep(), walkGreen();   /* walk.cpp */
 #endif
+/* On a real Wii the sounds come from the card first, which takes some seconds. Without them there is no game: nothing would be heard and the story would have no levels */
+static void packPicture(float k) {
+	gfxBegin({14, 10, 14, 255}); gfx2D(); text(F_TITLE, 320, 190, 44, {236, 222, 196, 255}, 0, "Last Limb 2"); text(F_TEXT, 320, 262, 20, {190, 176, 156, 255}, 0, "Loading");
+	rect(200, 290, 240, 6, {52, 40, 44, 255}); rect(200, 290, 240 * k, 6, {190, 44, 40, 255}); gfxEnd();
+}
+static void packBring(const char *self) {
+#ifdef LL_WALK
+	extern bool walkFast; walkFast = false;
+#endif
+	const int r = savePack(self, packPicture);
+#ifdef LL_WALK
+	walkFast = r == PACK_GOOD;
+#endif
+	if (r == PACK_GOOD) return;
+	const char *a = r == PACK_NOCARD ? "No SD card or USB stick was found." : r == PACK_WRONG ? "sounds.pak is damaged or belongs to another version." : "The file sounds.pak is missing.";
+	const char *b = saveWhere() == SAVE_DOLPHIN ? "In Dolphin, start \"Last Limb 2.dol\" instead." : "Copy the whole folder last-limb-2 into the folder apps on the card.";
+	SYS_Report("LL no sounds: %s\n", a);
+	for (const u64 t = gettime(); ticks_to_millisecs(gettime() - t) < 30000 && !SYS_ResetButtonDown();) {
+		gfxBegin({14, 10, 14, 255}); gfx2D(); text(F_TITLE, 320, 150, 40, {236, 222, 196, 255}, 0, "The game can't start"); text(F_TEXT, 320, 222, 20, {236, 222, 196, 255}, 0, "%s", a);
+		text(F_TEXT, 320, 252, 20, {236, 222, 196, 255}, 0, "%s", b); text(F_TEXT, 320, 310, 17, {170, 156, 140, 255}, 0, "It closes by itself after 30 seconds, or press Reset on the console."); gfxEnd();
+	}
+	exit(0);
+}
 int main(int argc, char **argv) {
-	const u64 born = gettime(); gfxInit(); const u64 seen = gettime(); soundInit(); const u64 heard = gettime(); arenaInit(); const u64 built = gettime(); inputInit(argc > 0 && argv ? argv[0] : NULL); profileInit(); heartBook = profile.spare + 8; optionsApply();
+	const char *self = argc > 0 && argv ? argv[0] : NULL; const u64 born = gettime(); gfxInit(); packBring(self); const u64 seen = gettime(); soundInit(); const u64 heard = gettime(); arenaInit(); const u64 built = gettime(); inputInit(self); profileInit(); heartBook = profile.spare + 8; optionsApply();
 	srand((u32)gettime());
 #ifdef LL_SEED
 	srand(LL_SEED);
@@ -261,7 +284,7 @@ int main(int argc, char **argv) {
 	srand(1); walkInit();
 #endif
 	u64 last = gettime(); bool quit = false;
-	SYS_Report("LL start, version 24: graphics %u, sounds %u, arena %u, the rest %u ms\n", (unsigned)ticks_to_millisecs(seen - born), (unsigned)ticks_to_millisecs(heard - seen), (unsigned)ticks_to_millisecs(built - heard), (unsigned)ticks_to_millisecs(gettime() - built));
+	SYS_Report("LL start, version 27: graphics %u, sounds %u, arena %u, the rest %u ms\n", (unsigned)ticks_to_millisecs(seen - born), (unsigned)ticks_to_millisecs(heard - seen), (unsigned)ticks_to_millisecs(built - heard), (unsigned)ticks_to_millisecs(gettime() - built));
 #ifdef LL_SHOW   /* pictures of the engine alone, see show.cpp */
 	void showRun(int); showRun(LL_SHOW);
 #endif

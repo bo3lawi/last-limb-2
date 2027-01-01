@@ -102,7 +102,7 @@ void moveWeapon(Fighter &A, Q goal, V3 gw, float thrust, float dt) {
 		float high = len(A.w) < 3 && f.y > .08f && f.y < .75f ? .40f * clampf((fabsf(f.x) - .6f) * 5, 0, 1) * (1 - back) : 0;
 		A.lift = lerpf(A.lift, high, fminf(1, (high > 0 ? 9 : 14) * dt)); h.y += A.lift; h.x -= (f.x > 0 ? 1.3f : -1.3f) * A.lift;
 	}
-	if (A.player) charging(A, f, dt);
+	h.x += A.room * size; if (A.player) charging(A, f, dt);
 	h.y = fmaxf(h.y, .12f);
 	A.hand = A.pos + rot(Y, h);
 	{ /* a push counts like a swing, or poking wildly would cost nothing */
@@ -291,6 +291,7 @@ static void smooth(Fighter &A, float dt) {
 	}
 	const float d = y - s.y, m = 2.6f * dt; s.y = y; if (fabsf(d) > m) s.offY -= d - (d > 0 ? m : -m); s.offY *= melt; c.pos.y += s.offY;
 }
+static bool p_nun(const Fighter &A) { return human(A) && pads[A.pad].nunchuk && !leftPad(A); }
 /* the fist at the end of a forearm, wherever that lies */
 static bool fist(const Fighter &A, bool left, V3 &at, Q &q) {
 	int b = left ? FARM_L : FARM_R; if (!has(A.c, b)) return false;
@@ -408,7 +409,7 @@ void pose(Fighter &A, float dt) {
 	auto holds = [&](bool left, V3 from, V3 to, V3 way, V3 out) { if (handle) armHold(c, left, from, to, way, out, dt); else { limb(c, left ? UARM_L : UARM_R, left ? FARM_L : FARM_R, from, to, out); armRest(c, left, dt); } };
 	if (!A.lefty) holds(false, sr, A.hand, along_, R * .6f + dn);
 	else { holds(true, sl, A.hand, along_, R * -.6f + dn); finish(); return; }
-	V3 lh, pole = R * -.6f + dn; bool second = false; A.shield.p.y = -1; if (brokeL) { finish(); return; }
+	V3 lh, pole = R * -.6f + dn; bool second = false; A.shield.p.y = -1; if (!carries(A) || A.two || !p_nun(A)) A.room = A.yield = 0; if (brokeL) { finish(); return; }
 	Pad &p = pads[human(A) ? A.pad : 0]; float out = A.bash >= 0 ? sinf(clampf(A.bash / .34f, 0, 1) * M_PI) : 0;
 	if (A.begging > 0) lh = base + rot(Y, begL * size);
 	else if (A.two) lh = A.off.hand;
@@ -419,11 +420,18 @@ void pose(Fighter &A, float dt) {
 		lh = base + rot(Y, at); A.shield = {Y * l->q, lh + rot(Y, f) * .07f};
 	} else if (p.nunchuk && carries(A)) {
 		/* tilting the Nunchuk lifts, lowers and shifts it; it keeps facing him and only leans a little, or it would be edge on just when it is held up */
-		V3 at = game.side[c.owner].first ? v3(-.36f, 1.04f, -.50f) : v3(-.50f, 1.12f, -.36f);
-		at.y += p.up * (p.up > 0 ? .60f : .45f); if (p.up > 0) at.x += p.up * .38f;   /* up means over the head */
-		at.x = clampf(at.x + p.side * (p.side > 0 ? .62f : .16f), -.66f, .16f); at.z += p.up > 0 ? p.up * .06f : 0;
+		V3 at = game.side[c.owner].first ? v3(-.20f, 1.02f, -.52f) : v3(-.16f, 1.19f, -.40f);      /* the Nunchuk held level: before the breast, not out at the side */
+		at.y += p.up * (p.up > 0 ? .60f : .45f); if (p.up > 0) at.x += p.up * .08f;   /* up means over the head */
+		at.x = clampf(at.x + p.side * (p.side > 0 ? .34f : .50f), -.66f, .18f); at.z += fabsf(p.side) * .05f; at.z += p.up > 0 ? p.up * .06f : 0;
 		at += v3(at.x < -.2f ? .16f : 0, .05f, -.34f) * out;
-		lh = base + rot(Y, at); A.shield = {Y * (rotY(-p.side * .35f) * rotX(p.up * (p.up > 0 ? .55f : .3f))), lh + F * .06f};
+		{ /* the arm with the sword goes past the shield, never through it: when it crosses, the shield gives way to the left, its right edge back to the breast. Who strikes across opens himself */
+			static const float wide[SHIELDS] = {.27f, .27f, .21f, .25f, .27f, .33f, .33f, .28f}, tall[SHIELDS] = {.27f, .27f, .21f, .34f, .48f, .55f, .55f, .28f}; const int k = shieldOf(A); const V3 s = rot(conj(Y), sr - base), h = rot(conj(Y), A.hand - base); const float z = at.z - .06f; float want = 0;
+			const float calm = clampf((5 - len(A.w)) / 3, 0, 1); const bool eyes = game.side[c.owner].first; const float early = eyes ? .22f : .10f, gap = eyes ? .16f : .09f;
+			if (h.z < z + early && s.z > z) { const V3 x = lerp(s, h, fminf(1, (z - s.z) / fminf(h.z - s.z, -.01f))); const float over = fabsf(x.y - .05f - at.y) - tall[k]; want = clampf(at.x + wide[k] + gap - x.x + A.room * .85f, 0, .62f) * clampf((z + early - h.z) * 10, 0, 1) * clampf(1 - over * 8, 0, 1) * (1 - out); }
+			A.room += (fminf(want, .24f) * calm - A.room) * fminf(1, (calm > .5f ? 7 : 14) * dt); want = fmaxf(0, want - A.room * .85f);
+			A.yield += (want - A.yield) * fminf(1, (want > A.yield ? 26 : 9) * dt); at.x = fmaxf(at.x - A.yield, -.70f); at.z += A.yield * .30f;
+		}
+		lh = base + rot(Y, at); A.shield = {Y * (rotY(-p.side * .35f - A.yield * 1.1f) * rotX(p.up * (p.up > 0 ? .55f : .3f))), lh + F * .06f};
 		const V3 now = v3(p.side, p.up, 0); if (len(now - A.stirAt) > .22f) { A.stir = .30f; A.stirAt = now; }      /* a quarter of its way at once */ else A.stirAt = lerp(A.stirAt, now, .10f);
 	} else if (A.hasShield) {
 		Mind &m = minds[c.owner]; bool open = (m.st == M_SWING && m.atk != SW_BASH) || A.stagger > 0;

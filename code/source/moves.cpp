@@ -54,8 +54,11 @@ static V3 helped(V3 go, V3 v) {
 	const float HELP = .30f, off = atan2f(go.x * v.z - go.z * v.x, go.x * v.x + go.z * v.z);      /* the sign is that of rotY backwards */
 	return rot(rotY(off - clampf(off, -HELP, HELP)), v);
 }
-const ShieldKind shieldKinds[SHIELD_CLASSES] = {{1, 1, 1, 1, 1, 1, 1.35f}, {.80f, 1.5f, 1.05f, .60f, .85f, 1.15f, .8f}, {1.35f, .50f, .88f, 1.35f, 1.35f, .72f, 1.1f}};
+const ShieldKind shieldKinds[SHIELD_CLASSES] = {{1, 1, 1, 1, 1, 1, 1.35f}, {.80f, 1.5f, 1.05f, .60f, .85f, 1.15f, .8f}, {1.35f, .70f, .84f, 1.35f, 1.35f, .72f, 1.1f}};
 int shieldOf(const Fighter &f) {
+#ifdef LL_SHIELD   /* test: this one */
+	return LL_SHIELD;
+#endif
 	const int k = f.shieldKind ? f.shieldKind : game.side[f.id & 1].look.shieldKind; if (k && k < SHIELDS) return k;
 	return weapons[f.weapon].shield < .2f ? SHIELD_BUCKLER : SHIELD_ROUND;
 }
@@ -89,7 +92,7 @@ bool bash(Fighter &A) {
 	if (A.knives > 0) return throwOff(A);
 	if (A.arms < 2) return false;
 	if (boxes(A) && !bashes(A)) return punch(A, !A.lefty, 1, -.6f);
-	A.bash = 0; A.bashed = false; A.bashRest = bashes(A) ? .65f * (human(A) ? shieldKinds[shieldClass(shieldOf(A))].rest : 1) : .85f; A.stamina -= .08f * A.mods.cost; play(S_WHOOSH, .35f, .9f); return true;
+	A.hiding = 0; A.bash = 0; A.bashed = false; A.bashRest = bashes(A) ? .65f * (human(A) ? shieldKinds[shieldClass(shieldOf(A))].rest : 1) : .85f; A.stamina -= .08f * A.mods.cost; play(S_WHOOSH, .35f, .9f); return true;
 }
 /* boot, shield and shaft land */
 static void push(Fighter &A, bool boot) {
@@ -278,7 +281,7 @@ void obey(Fighter &A, float dt, float wdt) {
 /* the clocks, for everybody, once a frame */
 void movesStep(Fighter &A, float dt) {
 	auto down = [&](float &t) { if (t > 0) t = fmaxf(0, t - dt); };
-	down(A.dodge); down(A.dodgeRest); down(A.kickRest); down(A.bashRest); down(A.riposte); down(A.safe); down(A.busy); down(A.stir); down(A.grab); A.glint -= dt * 2.5f; A.hurtAgo += dt;
+	down(A.dodge); down(A.dodgeRest); down(A.kickRest); down(A.bashRest); down(A.riposte); down(A.safe); down(A.busy); down(A.stir); down(A.grab); A.hiding = fmaxf(0, A.hiding - dt * (A.arc > .5f ? 3 : .2f)); A.glint -= dt * 2.5f; A.hurtAgo += dt;
 	if (A.dodge > 0 && A.legs < 2) A.dodge = 0;
 	footAndShield(A, dt); if (A.player) shieldBack(A);
 }

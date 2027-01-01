@@ -12,16 +12,18 @@
  * tN player 1 stands before barrel N of the story level, t0 the one with the golden turnip
  * ! from here on every picture is drawn, again ! stops (for films, tools/rig/rec.sh): a green picture and the time of the console mark both places
  * cA,D,H,S,F a camera goes round player 1 and his enemy: begins at A degrees from his back, D metres away, H above their middle, S degrees a second, angle F; c gives the usual one back
- * h without and again with everything that is written · vN how well the made up person fights, in hundredths · g player 1 cannot die, again g ends it
+ * h without and again with everything that is written · VN how well the made up person fights, in hundredths · g player 1 cannot die, again g ends it
  * dN of what is recorded only every Nth picture is drawn: quick, to look for good places
  * yCS the nearest enemy comes before player 1 and does something of heart.h: C his character (HC_...), S 1 kneels, 2 runs, 3 drags himself, 4 plays dead, 0 is shocked; y100: he is only badly hurt
  * aN the arena with this number is loaded at once, whatever runs (tests of the memory)
+ * xN player 1 begins the finisher N (finisher.h)
  * ~ a person swings from here on, again ~ stops · any other word is ignored */
 #ifdef LL_WALK
 #include "gfx.h"
 #include "input.h"
 #include "items.h"
 #include "kin.h"
+#include "finisher.h"
 #include "place.h"
 #include "photo.h"
 #include "rules.h"
@@ -85,6 +87,7 @@ bool walkStep() {
 	else if (*q == 't') { extern V3 storyTurnip(int); const V3 at = storyTurnip(atoi(q + 1)); V3 d = placeHeart - at; d.y = 0; if (len(d) > 12) d = v3(.1f, 0, 1); for (auto &f : fighters) if (f.player && f.pad == 0) { f.pos = placeClamp(at + norm(d) * 1.05f, .35f); d = at - f.pos; f.yaw = atan2f(-d.x, -d.z); } }
 	else if (*q == 'Z') { if (q[1]) pads[who].down = pads[who].held = WPAD_BUTTON_B; pads[who].nbtn = 1; rest = 5; wait_ = 9; }
 	else if (*q == 'i') { for (auto &f : fighters) if (f.player && f.pad == 0 && f.shieldAt >= 0) { const V3 at = itemPlace(f.shieldAt); f.pos = placeClamp(v3(at.x, 0, at.z) - facing(f) * .8f, .35f); } }
+	else if (*q == 'x') { const int k = atoi(q + 1); Fighter *P = NULL; for (auto &f : fighters) if (f.player && f.state == ALIVE && f.pad == 0) P = &f; Fighter *D = P ? targetOf(*P) : NULL; if (D) { D->safe = 0; if (finishOffer(P->id, D->id, k)) finishNow(P->id); else SYS_Report("LL finisher %d not possible\n", k); } }
 	else if (*q == '^') up ^= 1;
 	else if (*q == '!') { rec ^= 1; green = 1;
 #ifdef LL_RECBEEP   /* once, to see how sound and picture lie */
@@ -94,7 +97,7 @@ bool walkStep() {
 	else if (*q == 'c') { camOn = q[1]; camT = 0; char *e = strchr(w, 'c') + 1; for (float &f : cam) { f = strtof(e, &e); if (*e) e++; } }
 	else if (*q == 'a') { extern bool arenaLoad(const char *); extern const char *arenaNext(int &); int i = 0; const char *n = NULL; for (int k = atoi(q + 1); k >= 0; k--) { n = arenaNext(i); if (!n) break; } char s[32]; if (n) { snprintf(s, sizeof s, "%s", n); arenaLoad(s); } }
 	else if (*q == 'h') hudOff ^= 1;
-	else if (*q == 'v') autoSkill = atoi(q + 1) * .01f;
+	else if (*q == 'V') autoSkill = atoi(q + 1) * .01f;
 	else if (*q == 'g') god ^= 1;
 	else if (*q == 'd') every = atoi(q + 1);
 	else if (*q == '=') walkPlay = atoi(q + 1);

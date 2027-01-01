@@ -1,12 +1,12 @@
 # Last Limb 2: source code
 
-This is the source of version 24, the same version as the download. A build gives the same game file.
+This is the source of version 27, the same version as the downloads. A build gives the same game files.
 
 ## Build it
 
 1. Install [devkitPro](https://devkitpro.org/wiki/Getting_Started) with the Wii packages (`wii-dev`), or Docker, plus Python 3.
 2. Run `./build.sh` in this folder.
-3. Open `lastlimb.dol` in Dolphin.
+3. Open `lastlimb.dol` in Dolphin. For a real Wii, `bash tools/release_wii.sh 27 wii.zip` makes the folder for the SD card.
 
 ## Licence
 

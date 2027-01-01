@@ -46,7 +46,8 @@ void clash(Fighter &A, Fighter &D, V3 at, V3 vel, float beat, bool shield, bool 
 	event(shield ? E_SHIELD : E_BLOCK, A.id, D.id, at, power, A.weapon, norm(vel));
 	/* some attacks go through every guard */
 	if (att && att->flags & AT_BREAK && !shield) D.stamina = 0;
-	D.stamina -= power * (shield ? .009f * (human(D) ? shieldKinds[shieldClass(shieldOf(D))].cost : 1) : .014f) * (mine && game.mode == G_OPEN ? 2 : 1) * W.beat * (shield ? 1 : V.guard) * D.mods.guard * (second && W.beat > 1.2f ? 1.6f : 1);   /* one hand alone does not hold up an axe */
+	float tired = 1; if (shield && human(D)) { tired = 1 + .6f * D.hiding; D.hiding = fminf(D.hiding + 1, 4); }      /* nobody hides for ever: every blow he only takes costs more than the one before */
+	D.stamina -= tired * power * (shield ? .009f * (human(D) ? 1.45f * shieldKinds[shieldClass(shieldOf(D))].cost : 1) : .014f) * (mine && game.mode == G_OPEN ? 2 : 1) * W.beat * (shield ? 1 : V.guard) * D.mods.guard * (second && W.beat > 1.2f ? 1.6f : 1);   /* one hand alone does not hold up an axe */
 	SYS_Report("LL %s is stopped, power %.1f beat %.1f stamina left %.2f\n", mine ? "player" : "knight", power, beat, D.stamina);
 	if (D.stamina <= .02f) {
 		D.stamina = .25f; stagger(D, 1.2f); stun(D, 1.1f); tell(A, D, "GUARD BROKEN", "YOUR GUARD IS BROKEN"); game.excite = fmaxf(game.excite, .5f); event(E_GUARD, A.id, D.id, at, power);
@@ -58,7 +59,7 @@ void clash(Fighter &A, Fighter &D, V3 at, V3 vel, float beat, bool shield, bool 
 		if (beat > 4.5f && D.whooshed && !shield && !second) { /* both swung with everything: nobody gets the better of it */
 			say(A, "BLADES CLASH", SAY_GOOD); say(D, "BLADES CLASH", SAY_GOOD); D.blocked = true; D.bounce = .38f; D.arc = 0; event(E_CLASH, A.id, D.id, at, power);
 		} else if (beat > (human(D) ? PARRY : 4.5f) && clean) { tell(D, A, "PARRY - strike now", "PARRIED"); stagger(A, 1.0f); stun(A, .85f); parried(A, D); }
-		else { tell(D, A, "BLOCKED", "BLOCKED"); stagger(A, .4f); stun(A, .28f); }
+		else { tell(D, A, "BLOCKED", "BLOCKED"); stagger(A, shield ? .22f : .4f); stun(A, shield ? .14f : .28f); }
 		return;
 	}
 	bool late = D.mods.flags & MF_PARRY_ALL && D.player && !mine && len(D.w) > 1 && clean;
@@ -101,8 +102,7 @@ float shieldBeat(const Fighter &D) { if (human(D) && !D.two && D.stir > 0 && shi
 bool shieldAt(const Fighter &D, V3 at) {
 	if (!human(D) || drill.noShield || weapons[D.weapon].shield <= 0 || D.shield.p.y <= 0 || D.stun > 0 || !upright(D)) return false;
 	V3 d = rot(rotY(-D.yaw), at - D.shield.p);
-	if (!leftPad(D)) d.x += dot(D.shield.p - D.pos, rot(rotY(D.yaw), v3(1, 0, 0))) * .4f;   /* it is held out to the side to be seen; what counts is nearer the body */
-	return d.x * d.x + d.y * d.y < powf(shieldSize(D) * 1.1f + .15f, 2);
+	return d.x * d.x + d.y * d.y < powf(shieldSize(D) * 1.1f + (shieldClass(shieldOf(D)) == SC_LARGE ? .09f : .15f), 2);
 }
 
 /* too near for the point: a push with the shaft in both hands makes room */

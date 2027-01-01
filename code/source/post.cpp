@@ -38,6 +38,8 @@ static bool ready() {
 	if (full) return half_ && soft && wide_;
 	full = (u8 *)mem2New(640 * 480 * 4); half_ = (u8 *)mem2New(HW * HH * 2); soft = (u8 *)mem2New(SW * SH * 2 + 64); wide_ = (u8 *)mem2New((WW * WH + 512) * 2); if (!full) full = half_;
 	if (!full || !half_ || !soft || !wide_) return false;
+	/* the picture chip writes here behind the back of the processor: on a real Wii nothing of these places may be left in its cache, or it lands in the picture later */
+	DCFlushRange(full, full == half_ ? HW * HH * 2 : 640 * 480 * 4); DCFlushRange(half_, HW * HH * 2); DCFlushRange(soft, SW * SH * 2 + 64); DCFlushRange(wide_, (WW * WH + 512) * 2);
 	GX_InitTexObj(&fullT, full, scrW, scrH, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE); GX_InitTexObjLOD(&fullT, GX_NEAR, GX_NEAR, 0, 0, 0, GX_FALSE, GX_FALSE, GX_ANISO_1);
 	GX_InitTexObj(&halfT, half_, scrW / 2, scrH / 2, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE); GX_InitTexObj(&softT, soft, SW, SH, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE); GX_InitTexObj(&wideT, wide_, WW, WH, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
 	for (GXTexObj *t : {&halfT, &softT, &wideT}) GX_InitTexObjLOD(t, GX_LINEAR, GX_LINEAR, 0, 0, 0, GX_FALSE, GX_FALSE, GX_ANISO_1);
